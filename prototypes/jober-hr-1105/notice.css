@@ -1,0 +1,394 @@
+/* 인사관리 > 공지 발송 (services/notice/index.html)
+   틀은 인건비 페이지(payroll.css: 히어로, 섹션 머리, 단계 탭, 표 목업, 이용 전 확인)와
+   알림톡 페이지(v3-sub.css: 히어로 발송 결과 애니메이션, 단계 칩, 시작 단계 카드)를 그대로 쓰고,
+   여기엔 공지 발송에만 있는 것(알림톡 말풍선, 비교 목록, 템플릿 카드)만 둔다 */
+
+/* ── 알림톡 말풍선: 알림톡 랜딩 use-notice 이미지와 같은 모양을 HTML로 ── */
+.nt-talk{width:100%;border-radius:14px;overflow:hidden;background:#fff;color:#222;font-size:14px;line-height:1.6;letter-spacing:-.01em;text-align:left}
+.nt-talk-hd{padding:8px 14px;background:#FBE25E;font-size:13px;font-weight:700;color:#3B3B3B}
+.nt-talk-tt{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:88px;padding:12px 14px;background:#F7F7F7;font-size:17px;font-weight:700;line-height:1.35;color:#333}
+.nt-talk-tt img{width:52px;height:auto;align-self:flex-end;flex:none}
+.nt-talk-img{display:block;width:100%;height:auto}
+.nt-talk-bd{padding:12px 14px 16px;white-space:pre-line}
+.nt-talk-bd .v{color:var(--blue);font-weight:600}
+.nt-talk-ft{margin:0 14px;padding-top:4px;color:#8A8F98;font-size:13px}
+.nt-talk-btn{display:block;margin:0 10px 10px;padding:9px 0;border-radius:8px;background:#F5F5F5;text-align:center;font-size:14px;color:#444}
+
+/* 카톡방: 하늘색 판 위에 회사 프로필과 말풍선 (알림톡 히어로 .al-hv-chat과 같은 색) */
+.nt-room{width:240px;padding:14px;border-radius:24px;background:#B2C7DA;box-shadow:0 22px 44px rgba(31,42,90,.18)}
+.nt-room-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;font-weight:700;color:#1f2a35}
+.nt-room-hd span{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:#111;overflow:hidden}
+.nt-room-hd img{width:24px;height:auto}
+
+/* ── 히어로: 초안 구성(가운데 제목 → 키워드 → 버튼 → 관리자 화면, 발송, 직원 폰) ── */
+.nt-hero{padding:0 0 64px;text-align:center}
+.nt-hero .at-back{display:flex;width:fit-content}
+.nt-hero h1{margin:0;font-size:clamp(36px,4.3vw,56px);line-height:1.25;letter-spacing:-.04em;font-weight:600;color:var(--ink)}
+.nt-hero-desc{margin:24px 0 0;font-size:18px;line-height:1.65;color:var(--body)}
+.nt .nt-hero-tags{justify-content:center;margin:24px 0 0}
+.nt-hero .hero-actions{justify-content:center;margin-top:32px}
+.nt-hv{--blue:var(--jb-primary);display:grid;grid-template-columns:minmax(0,1fr) 120px 240px;align-items:stretch;margin-top:56px;padding:32px 40px 40px;border-radius:var(--r-card);background:var(--soft);text-align:left}
+.nt-hv-k{margin:0 0 12px;text-align:center;font-size:13px;font-weight:600;color:var(--sub)}
+.nt-win{border-radius:16px;background:#fff;box-shadow:0 24px 56px rgba(31,42,90,.10),0 4px 14px rgba(31,42,90,.05);overflow:hidden;font-size:12.5px;color:var(--ink)}
+.nt-win-bar{display:flex;align-items:center;gap:6px;padding:10px 16px;background:#F7F8FA}
+.nt-win-bar i{width:9px;height:9px;border-radius:50%;background:#D9DCE2}
+.nt-win-bar span{margin-left:12px;padding:3px 10px;width:240px;border-radius:6px;background:#fff;font-size:10.5px;color:var(--sub)}
+.nt-win-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.nt-seg{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:var(--soft)}
+.nt-seg span{padding:6px 12px;border-radius:6px;color:var(--sub);font-weight:500;white-space:nowrap}
+.nt-seg span.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(31,42,90,.08)}
+.nt-seg-full{display:flex;margin-top:12px}
+.nt-seg-full span{flex:1;text-align:center}
+.nt-seg-full span.on{color:var(--blue)}
+.nt-go{padding:7px 12px;border-radius:6px;background:var(--blue);color:#fff;font-weight:700}
+.nt-win-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 16px 16px;background:#F7F8FA}
+.nt-col{display:grid;gap:8px;align-content:start}
+.nt-box{padding:12px;border-radius:10px;background:#fff}
+.nt-box.on{box-shadow:0 0 0 1.5px var(--blue)}
+.nt-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nt-row b{font-weight:700}
+.nt-row em{font-style:normal;color:var(--blue);font-weight:600}
+.nt-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft);font-weight:600}
+.nt-pill i{width:16px;height:16px;background:url(assets/kakao-app.svg) 0 0/100% 100% no-repeat}
+.nt-load{margin:12px 0 0;text-align:right;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nt-grp{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--soft);color:var(--blue);font-weight:700}
+.nt-grp span:first-child{display:inline-flex;align-items:center;gap:6px}
+.nt-pick{display:flex;flex-direction:column;border-radius:10px;background:#fff;overflow:hidden}
+.nt-pick-tabs{display:flex;gap:16px;padding:10px 12px 0;box-shadow:inset 0 -1px 0 #EEF0F3}
+.nt-pick-tabs span{padding-bottom:8px;color:var(--sub)}
+.nt-pick-tabs span.on{color:var(--blue);font-weight:700;box-shadow:inset 0 -2px 0 var(--blue)}
+.nt-pick-all{margin:10px 12px 6px;font-weight:700}
+.nt-pick ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;gap:6px}
+.nt-pick li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--soft)}
+.nt-pick li i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #C9CED8}
+.nt-pick li.on{background:#fff;box-shadow:0 0 0 1.5px var(--blue);font-weight:600}
+.nt-pick li.on i{box-shadow:inset 0 0 0 3.5px var(--blue)}
+.nt-pick-ft{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;text-align:center;font-weight:600}
+.nt-pick-ft span{padding:10px 0}
+.nt-pick-ft .go{background:var(--blue);color:#fff}
+.nt-hv-send{display:grid;justify-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--sub)}
+.nt-hv-send i{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 10px 22px rgba(24,144,255,.35)}
+.nt-hv-send i svg{width:18px;height:18px}
+.nt-hv-send{position:relative;align-self:center}
+.nt-hv-send:before{content:"";position:absolute;top:21px;left:8px;right:8px;border-top:2px dashed #B9C6EA}
+.nt-hv-send i{z-index:1}
+.nt-hv-dot{position:absolute;top:14px;left:8px;width:16px;height:16px;border-radius:50%;background:var(--blue);opacity:0;animation:ntSend 3.6s ease-in-out infinite}
+@keyframes ntSend{0%{left:8px;opacity:0}20%{opacity:.45}75%{opacity:.45}100%{left:calc(100% - 24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nt-hv-dot{display:none}}
+.nt-phone{position:relative;padding:12px 12px 12px;border-radius:32px;background:#B2C7DA;box-shadow:0 0 0 6px #fff,0 24px 48px rgba(31,42,90,.16)}
+.nt-phone-time{display:block;width:max-content;margin:4px auto 10px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.5);font-size:11px;color:#3B4A5A}
+.nt-phone .nt-talk{font-size:12.5px}
+.nt-hv-admin,.nt-hv-emp{display:flex;flex-direction:column}
+.nt-hv-admin .nt-win,.nt-hv-emp .nt-phone{flex:1}
+.nt-phone{display:flex;flex-direction:column}
+.nt-phone .nt-talk{flex:1;display:flex;flex-direction:column}
+.nt-phone .nt-talk-bd{flex:1}
+.nt-phone .nt-talk-tt{min-height:68px;font-size:15px}
+.nt-phone .nt-talk-tt img{width:40px}
+
+/* ── 기존 방식과 비교 ── */
+.nt-vs{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:12px 0;align-items:stretch}
+.nt-vs-lb{margin:0 0 4px 4px;font-size:15px;font-weight:700;color:var(--sub)}
+.nt-vs-lb.j{color:var(--blue)}
+.nt-vs-a,.nt-vs-b{display:flex;align-items:center;gap:12px;min-height:72px;padding:20px 24px;border-radius:20px;font-size:17px;line-height:1.5}
+.nt-vs-a{background:var(--soft);color:var(--sub)}
+.nt-vs-b{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 16px 40px rgba(31,42,90,.08),0 2px 8px rgba(31,42,90,.04)}
+.nt-vs-b svg{width:20px;height:20px;color:var(--blue)}
+.nt-vs-go{display:grid;place-items:center;color:#B7BCC6}
+.nt-vs-go svg{width:18px;height:18px}
+
+/* ── 발송 방식: 인건비 단계 탭 오른쪽 무대에 설명과 미리보기 ── */
+.nt .py-wz-stage{background:var(--soft);border-radius:var(--r-card);padding:56px 48px 0;overflow:hidden}
+.nt-way{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start}
+.nt-way>div:first-child{padding-bottom:56px}
+.nt .py-wz-stage .panel{align-self:stretch;display:flex;flex-direction:column}
+.nt .py-wz-stage .nt-way{flex:1}
+.nt-way-vis .nt-room{overflow:hidden}
+.nt-way h4{margin:0;font-size:24px;line-height:1.4;letter-spacing:-.03em;font-weight:600;color:var(--ink)}
+.nt-way-d{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--body)}
+.nt-way-d{padding-bottom:24px;border-bottom:1px solid #E1E3E8}
+.nt-way-d+.nt-way-lb{margin-top:24px}
+.nt-way-lb{margin:24px 0 8px;font-size:13px;font-weight:600;color:var(--sub)}
+.nt-way .hr-tags{margin:0}
+.nt .nt-way .al-chips{margin-top:0;padding:0;background:none;box-shadow:none;gap:8px 20px}
+.nt .nt-way .al-chips span{padding:0;background:none;font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}
+.nt .nt-way .al-chips{display:flex;align-items:center;gap:8px 10px}
+.nt-flow-ar{width:16px;height:16px;flex:none;color:#B7BCC6}
+.nt .nt-way .nt-more{display:inline-flex;align-items:center;gap:6px;margin-top:32px;padding-bottom:2px;border-bottom:1px solid currentColor;font-size:16px;font-weight:500;color:#3F5BC4;text-decoration:none}
+.nt .nt-way .nt-more svg{width:12px;height:12px}
+.nt-page-sl{margin:10px 0 0!important;font-weight:600;color:var(--ink)!important}
+.nt-note{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.nt-way .btn{margin-top:24px}
+.nt-way-vis{position:relative;height:520px;align-self:end;display:flex;justify-content:center}
+.nt-way-vis,.nt-way-vis.two{justify-content:flex-start}
+.nt-way-vis .nt-room{position:relative;z-index:1;width:280px;height:100%;padding:16px 14px 0;border-radius:36px 36px 0 0;box-shadow:0 0 0 8px #fff,0 24px 48px rgba(31,42,90,.16);margin-top:8px}
+.nt-way-vis .nt-room,.nt-way-vis.two .nt-room{width:260px}
+/* 링크나 전자문서를 누르면 열리는 화면 */
+.nt-page{position:absolute;right:0;top:72px;width:196px;padding:0;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 24px 48px rgba(31,42,90,.16);font-size:13px;line-height:1.5;color:var(--ink);z-index:2}
+.nt-page-k{margin:0 0 4px;font-size:11px;font-weight:600;color:var(--sub)}
+.nt-page b{display:block;font-size:15px;line-height:1.4}
+.nt-page p{margin:6px 0 0;color:var(--sub);font-size:12px}
+.nt-page ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.nt-page li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--soft)}
+.nt-page li i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #C9CED8;flex:none}
+.nt-page li.on{background:#E6F4FF;font-weight:600}
+.nt-page li.on i{box-shadow:inset 0 0 0 4px var(--blue)}
+.nt-page-doc{margin-top:12px;padding:12px;border-radius:10px;background:var(--soft);display:grid;gap:6px}
+.nt-page-doc i{display:block;height:6px;border-radius:3px;background:#DADDE3}
+.nt-page-doc i:nth-child(2){width:80%}.nt-page-doc i:nth-child(3){width:60%}
+.nt-page-sign{margin-top:10px;height:56px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
+.nt-page-sign svg{width:90px;height:32px}
+.nt-page-go{display:block;margin-top:12px;padding:9px 0;border-radius:10px;background:var(--blue);color:#fff;text-align:center;font-weight:700}
+
+/* ── 공지 확인: 발송 목록 표 ── */
+.nt-list-stage>*{max-width:none}
+.nt-list-in{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.nt-fold{padding:20px 16px;background:#F7F8FA;font-size:12px;color:var(--ink)}
+.nt-fold>b{font-size:14px}
+.nt-fold p{margin:8px 0 12px;padding:8px 10px;border-radius:8px;background:#fff;color:var(--sub);line-height:1.5}
+.nt-fold-all{font-weight:600;color:var(--sub)}
+.nt-fold ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.nt-fold li{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.nt-fold li svg{width:13px;height:13px;flex:none;color:var(--sub)}
+.nt-fold li.on{background:#fff;color:var(--blue);font-weight:600}
+.nt-list .app-main{padding:20px 20px 16px}
+.nt-list .app-tabs{margin:0;border:0;flex:1}
+.nt-list-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.nt-list .st{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--soft);font-weight:600}
+.nt-list .mtbl th,.nt-list .mtbl td{text-align:left}
+.nt-list .mtbl td.nm{color:var(--blue)}
+.nt-list .cb{display:inline-block;width:13px;height:13px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.4px #CFCFCF;vertical-align:middle}
+.nt-list .cb.on{background:var(--blue);box-shadow:none;position:relative}
+.nt-list .cb.on:after{content:"";position:absolute;left:4px;top:1.5px;width:3px;height:7px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.nt-list .ok{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--ink);font-weight:700}
+.nt-list .no{color:#9AA0A8}
+.nt-list tr.pick td{background:#F5F8FF}
+.nt-list-sum{margin:12px 0 0;font-size:12px;color:var(--sub)}
+.nt-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+.nt-pts h4{margin:0;font-size:19px;letter-spacing:-.02em;font-weight:600;color:var(--ink)}
+.nt-pts p{margin:8px 0 0;font-size:15.5px;line-height:1.6;color:var(--body)}
+
+/* ── 공지 템플릿 ── */
+.nt-tpl-go{margin-top:24px}
+.nt-tpls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+.nt-tpl .nt-talk{flex:1;display:flex;flex-direction:column}
+.nt-tpl .nt-talk-btn{margin-top:auto}
+.nt-tpl{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:24px;background:var(--soft)}
+.nt-tpl-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink)}
+.nt-tpl-h span{flex:none;font-size:13px;font-weight:600;color:var(--blue)}
+.nt-tpl .nt-talk{font-size:12.5px}
+.nt-tpl .nt-talk-tt{min-height:72px;font-size:14px}
+.nt-tpl .nt-talk-tt img{width:40px}
+.nt-tpl-t{margin:0;font-size:13px;color:var(--sub)}
+.nt-own{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:24px;padding:28px 32px;border-radius:var(--r-card);background:var(--soft)}
+.nt-own b{display:block;font-size:19px;font-weight:600;color:var(--ink)}
+.nt-own p{margin:6px 0 0;font-size:15.5px;color:var(--body)}
+.nt-own-price{flex:none;text-align:right}
+.nt-own-price small{display:block;font-size:13px;color:var(--sub)}
+.nt-own-price strong{display:block;margin-top:2px;font-size:22px;font-weight:700;color:var(--blue)}
+
+/* ── 활용 사례: 인사관리 카드 4장 ── */
+.nt .hr-cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nt .hr-cards.four .hr-card{min-height:0}
+.nt .hr-cards.four .hr-card h3{margin:24px 0 10px}
+
+/* ── 시작 방법 아래 가이드 ── */
+.nt-guide{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:24px;padding:28px 32px;border-radius:var(--r-card);background:var(--soft)}
+.nt-guide b{display:block;font-size:19px;font-weight:600;color:var(--ink)}
+.nt-guide p{margin:6px 0 0;font-size:15.5px;color:var(--body)}
+.nt-guide .btn{flex:none}
+
+@media(max-width:1100px){
+  .nt-hv{grid-template-columns:1fr;justify-items:center;gap:24px;padding:32px 24px}
+  .nt-hv-admin{width:100%;max-width:720px}
+  .nt-hv-send:before,.nt-hv-dot{display:none}
+  .nt-hv-emp{width:240px}
+  .nt-way{grid-template-columns:1fr}
+  .nt-way-vis{max-width:400px;width:100%;margin:0 auto}
+  .nt-way>div:first-child{padding-bottom:32px}
+  .nt-way{grid-template-rows:auto 1fr;gap:0}
+  .nt-way-vis{height:auto;min-height:460px;align-self:stretch}
+  .nt-way-vis .nt-room{height:auto}
+  .nt-tpls{grid-template-columns:repeat(5,240px);overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .nt-tpl{scroll-snap-align:start}
+  .nt .hr-cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+  .nt-vs{grid-template-columns:1fr;gap:0}
+  .nt-vs-lb.j,.nt-vs-a+.nt-vs-go{display:none}
+  .nt-vs-a{min-height:0;padding:16px 20px 28px;border-radius:20px 20px 0 0;font-size:15.5px}
+  .nt-vs-b{min-height:0;margin:-12px 0 16px;padding:16px 20px;font-size:15.5px}
+  .nt-pts{grid-template-columns:1fr;gap:24px;margin-top:32px}
+  .nt-own,.nt-guide{flex-direction:column;align-items:flex-start;padding:24px}
+  .nt-own-price{text-align:left}
+}
+@media(max-width:640px){
+  .nt .py-wz-stage{padding:28px 20px 0;border-radius:24px}
+  .nt-hero{padding-top:16px}
+  .nt-hero h1{font-size:30px}
+  .nt-hero-desc{font-size:16px}
+  .nt-hv{margin-top:40px;padding:24px 16px;border-radius:24px}
+  .nt-fold{display:none}
+  .nt-list-in{grid-template-columns:1fr}
+  .nt-way h4{font-size:20px}
+  .nt-way-vis{min-height:400px}
+  .nt-way-vis .nt-room,.nt-way-vis.two .nt-room{width:220px}
+  .nt-page{width:170px}
+  .nt .hr-cards.four{grid-template-columns:1fr}
+}
+
+/* 발송 방식 탭 아이콘 */
+.nt .tab .n.nt-ic,.nt .tab[aria-selected="true"] .n.nt-ic{position:relative;width:28px;height:28px;border-radius:0;background:url(assets/hr/way-bubble.svg) 0 0/100% 100% no-repeat;color:#fff}
+.nt .tab .nt-ic svg{width:14px;height:14px;margin:-1px 0 0 2px}
+.nt .tab .nt-ic-lines{width:10px;height:8px;margin:-1px 0 0 2px;background:linear-gradient(#fff,#fff) 0 0/100% 2px,linear-gradient(#fff,#fff) 0 50%/100% 2px,linear-gradient(#fff,#fff) 0 100%/60% 2px;background-repeat:no-repeat}
+/* 발송 방식: 가로로 꽉 찬 카드 + 왼쪽 위 폴더 탭 */
+@media(min-width:901px){
+  .nt .py-stepper{grid-template-columns:minmax(0,1fr);gap:0}
+  .nt .py-tabcol .tabs{flex-direction:row;gap:4px}
+  .nt .py-tabcol .tab{grid-template-columns:28px auto;align-items:center;gap:10px;padding:14px 28px 14px 20px;border-radius:20px 20px 0 0;background:#DEE0E5}
+  .nt .py-tabcol .tab:hover{background:#D5D8DE}
+  .nt .py-tabcol .tab[aria-selected="true"]{background:var(--soft)}
+  .nt .py-wz-stage{border-top-left-radius:0}
+  .nt-way{grid-template-columns:minmax(0,1fr) 400px;gap:48px}
+  .nt .py-wz-stage{padding-top:72px}
+  .nt-way h4{font-size:32px;line-height:1.35}
+  .nt-way-d{margin-top:16px;font-size:18px}
+  .nt-way-lb{margin:40px 0 12px;font-size:15px}
+  .nt-way-d{padding-bottom:32px}
+  .nt-way-d+.nt-way-lb{margin-top:32px}
+  .nt .nt-way .hr-tags span{font-size:16px!important}
+  .nt .nt-way .al-chips span{font-size:16px}
+  .nt .nt-way .nt-more{font-size:17px}
+}
+/* 활용 예시가 줄바꿈될 때 줄 맨 앞에 구분선이 남지 않게 */
+.nt .nt-way .hr-tags{margin-left:-21px;clip-path:inset(0 0 0 21px)}
+.nt .nt-way .hr-tags span:before{content:"|";display:inline-block;width:21px;padding:0;text-align:center;color:#C3CDEB}
+/* 활용 예시: 정해 둔 자리에서 두 줄로 */
+.nt .nt-way .hr-tags .nt-br{flex-basis:100%;height:0}
+/* 연결 페이지 카드: 창 머리 + 버튼을 누르면 열리는 느낌 */
+.nt-page-hd{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F7F8FA;font-size:11px;font-weight:600;color:var(--sub)}
+.nt-page-hd img{width:auto;height:12px}
+.nt-page-in{padding:16px}
+.nt-page .nt-page-ck{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--ink);font-size:12px;font-weight:500}
+.nt-page-ck i{display:grid;place-items:center;width:16px;height:16px;border-radius:4px;background:var(--blue);flex:none}
+.nt-page-ck svg{width:10px;height:10px}
+.nt-way-vis.two .nt-talk-btn{position:relative;overflow:hidden}
+.panel.on .nt-way-vis.two .nt-talk-btn{animation:ntPress 4.8s ease infinite}
+.nt-way-vis.two .nt-talk-btn:after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--blue);opacity:0}
+.panel.on .nt-way-vis.two .nt-talk-btn:after{animation:ntTap 4.8s ease-out infinite}
+@keyframes ntPress{0%,14%{background:#F5F5F5;color:#444}18%,34%{background:#E6F4FF;color:var(--blue)}42%,100%{background:#F5F5F5;color:#444}}
+@keyframes ntTap{0%,14%{opacity:0;transform:scale(.4)}17%{opacity:.3;transform:scale(.6)}32%{opacity:0;transform:scale(2.2)}100%{opacity:0;transform:scale(2.2)}}
+.panel.on .nt-page{transform-origin:0 100%;animation:ntOpen 4.8s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes ntOpen{0%,24%{opacity:0;transform:translate(-32px,32px) scale(.8)}34%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:reduce){.nt-way-vis.two .nt-talk-btn:after{display:none}.panel.on .nt-page{animation:none}}
+.nt-page-hd .ji{width:12px;height:12px;color:var(--sub)}
+/* 서비스 화면 목업은 자버 메인 파랑 */
+.nt-way-vis,.nt-list-stage{--blue:var(--jb-primary)}
+/* 공지 확인 및 재알림: 단계 탭 + 단계별 목업 */
+.nt-chk{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;margin:0 0 24px}
+.nt-chk-s{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:14px;background:var(--soft);font-size:16px;font-weight:600;color:var(--sub);transition:background .2s,color .2s}
+.nt-chk-s i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;font-style:normal;font-size:13px;font-weight:700;color:var(--sub)}
+.nt-chk-s:hover{background:#ECEDF0}
+.nt-chk-s[aria-pressed="true"]{background:#E6F4FF;color:var(--jb-primary)}
+.nt-chk-s[aria-pressed="true"] i{background:var(--jb-primary);color:#fff}
+.nt-chk-s:focus-visible{outline:2px solid var(--jb-primary);outline-offset:2px}
+.nt-chk-ar{display:grid;place-items:center;color:#9C9CA3}
+.nt-chk-ar svg{width:18px;height:18px}
+.nt-fold p{display:flex;gap:6px;align-items:flex-start}
+.nt-info{flex:none;width:13px;height:13px;margin-top:2px;color:var(--blue)}
+.nt-view{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--soft)}
+.nt-view b,.nt-view span{display:grid;place-items:center;width:28px;height:22px;border-radius:999px;color:var(--sub)}
+.nt-view b{background:#E6F4FF;color:var(--blue)}
+.nt-view svg{width:12px;height:12px}
+.nt-vr{width:1px;height:18px;background:#E1E3E8;flex:none}
+.nt-list .app-tabs span.on{padding:4px 10px;border:0;border-radius:8px;background:#E6F4FF;color:var(--blue)}
+.nt-list .mbtn svg{width:11px;height:11px}
+.nt-list .mbtn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.nt-list .mbtn.dng{color:#E5484D}
+.nt-cbh{display:inline-flex;align-items:center;gap:2px}
+.nt-cbh svg{width:9px;height:9px;color:var(--sub)}
+.nt-kk{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;background:url(assets/kakao-app.svg) 0 0/100% 100% no-repeat}
+.nt-rcp{color:var(--blue)}
+.nt-rcp svg{width:13px;height:13px;margin-right:6px;vertical-align:-2px;color:#C9CED8}
+.nt-fth{position:relative}
+.nt-ficon{display:inline-block;width:18px;height:18px;margin-left:6px;vertical-align:middle;border-radius:5px;background:#E6F4FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 4h10l-4 4.6V12l-2 1V8.6z' fill='%231890FF'/%3E%3C/svg%3E") center/11px no-repeat}
+.nt-filter{position:absolute;right:-40px;top:calc(100% + 4px);z-index:3;display:grid;width:188px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgba(31,42,90,.18);font-weight:500;color:var(--ink);text-align:left}
+.nt-fopt{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px}
+.nt-fopt.on{background:#E6F4FF;color:var(--blue);font-weight:600}
+.nt-fft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding:8px 10px 4px;color:var(--sub)}
+.nt-fft b{padding:4px 12px;border-radius:8px;background:#E6F4FF;color:var(--blue)}
+@media(min-width:901px){.nt-list .tbl-wrap{overflow:visible}}
+.nt-sel-bar{display:none;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.nt-sel-bar b{margin-right:4px;font-size:12.5px;color:var(--blue)}
+.nt-list-sum .b{display:none}
+/* 2, 3단계: 미확인 3명만 골라 선택된 상태 */
+.nt-list:not([data-s="1"]) .nt-list-bar,.nt-list:not([data-s="1"]) .nt-filter,.nt-list:not([data-s="1"]) tr.nt-ok,.nt-list:not([data-s="1"]) .nt-list-sum .a{display:none}
+.nt-list:not([data-s="1"]) .nt-sel-bar{display:flex}
+.nt-list:not([data-s="1"]) .nt-list-sum .b{display:inline}
+.nt-list:not([data-s="1"]) tbody tr td{background:#F2F8FF}
+.nt-list:not([data-s="1"]) .cb{background:var(--blue);box-shadow:none;position:relative}
+.nt-list:not([data-s="1"]) .cb:after{content:"";position:absolute;left:4px;top:1.5px;width:3px;height:7px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.nt-list[data-s="3"] .nt-resend{background:#E6F4FF;border-color:var(--blue);color:var(--blue)}
+@media(max-width:900px){
+  .nt-chk{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .nt-chk-ar{display:none}
+  .nt-chk-s{flex-direction:column;justify-content:center;gap:6px;min-height:0;padding:12px 6px;text-align:center;font-size:13px}
+  .nt-filter{display:none}
+}
+.nt-list .app-tabs span{white-space:nowrap}
+@media(max-width:640px){.nt-view,.nt-vr,.nt-list-bar .mbtn{display:none}}
+.nt-list .nt-ckt{white-space:nowrap}
+.nt-list .app-tabs{align-items:center;gap:4px}
+.nt-list .app-tabs>span,.nt-list .app-tabs>span.on{margin:0;padding:4px 10px;border:0;border-radius:8px}
+/* 선택 항목 버튼 줄: 초안처럼 파란 글자 테두리 버튼, 삭제만 빨강 */
+.nt-sel-bar .mbtn{border-color:var(--blue);color:var(--blue)}
+.nt-sel-bar .mbtn.dng{border-color:#E5484D;color:#E5484D}
+/* 공지 템플릿: 초안처럼 카톡 대화방 배경, 하단 문구가 없는 카드도 그 줄 자리를 비워 두어 알림톡 높이를 맞춘다 */
+.nt-tpl{background:#C3D1DF}
+.nt-tpl-t{line-height:20px;color:#4E5968}
+.nt-tpl:not(:has(.nt-tpl-t))::after{content:"";flex:none;height:20px}
+/* 가이드 안내: 흰 카드, 흰 섹션 위라 테두리 대신 그림자로 띄운다 */
+.nt-guide{background:#fff;box-shadow:0 24px 56px rgba(31,42,90,.09),0 4px 14px rgba(31,42,90,.05)}
+/* FAQ: 다른 상세페이지는 앞의 안내 박스가 아래 여백을 주는데 여기는 없어서 섹션 간격을 직접 준다 */
+.nt .faq-section{padding-top:112px}
+@media(max-width:640px){.nt .faq-section{padding-top:72px}}
+/* 히어로 관리자 창 (모바일): 줄이지 않고 왼쪽 열(발송 수단, 받는 사람, 메시지 입력)만 실제 크기로. 브라우저 바, 그룹 선택 패널, 다음 단계 버튼은 숨긴다 */
+@media(max-width:640px){
+  .nt-hv-admin{max-width:none}
+  .nt-hv-admin .nt-win{font-size:13px}
+  .nt-hv-admin .nt-win-bar,.nt-hv-admin .nt-pick,.nt-hv-admin .nt-go{display:none}
+  .nt-hv-admin .nt-win-top{padding:12px 12px 0}
+  .nt-hv-admin .nt-win-top .nt-seg{display:flex;width:100%}
+  .nt-hv-admin .nt-win-top .nt-seg span{flex:1;padding:6px 4px;text-align:center}
+  .nt-hv-admin .nt-win-body{grid-template-columns:1fr;padding:12px;background:#fff}
+  .nt-hv-admin .nt-box{background:#F7F8FA}
+  .nt-hv-admin .nt-box.on{background:#fff}
+}
+/* 발송 방식 목업 (태블릿, 모바일): PC와 같은 400x520 판을 그대로 두고 통째로 줄여 비율을 맞춘다 */
+@media(max-width:1100px){
+  .nt-way-vis{width:400px;max-width:none;height:520px;min-height:0;justify-self:center;align-self:end}
+  .nt-way-vis .nt-room{height:100%}
+}
+@media(max-width:640px){
+  .nt-way-vis{zoom:.72;min-height:0}
+  .nt-way-vis .nt-room,.nt-way-vis.two .nt-room{width:260px}
+  .nt-page{width:196px}
+}
+/* 공지 템플릿 가로 넘김 (모바일): 세로 스크롤과 스크롤바 없이 */
+@media(max-width:1100px){
+  .nt-tpls{overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+  .nt-tpls::-webkit-scrollbar{display:none}
+}
+/* 메시지 탭(옆에 뜨는 페이지 없음)은 한 줄 배치에서 폰을 가운데로 */
+@media(max-width:1100px){.nt-way-vis:not(.two){justify-content:center}}
+/* 재알림 목록 (모바일): 줄이지 않고 핵심 열(선택, 수신인, 버튼 확인)과 핵심 버튼(알림 재전송, 새로운 문서 발송)만 실제 크기로 */
+@media(max-width:640px){
+  .nt-list .app-main{padding:16px}
+  .nt-list .tbl-wrap{overflow:hidden}
+  .nt-list .mtbl{width:100%;min-width:0}
+  .nt-list .mtbl tr>:nth-child(2),.nt-list .mtbl tr>:nth-child(3),.nt-list .mtbl tr>:nth-child(5),.nt-list .mtbl tr>:nth-child(7){display:none}
+  .nt-list .app-tabs>span:nth-child(n+2):nth-child(-n+4){display:none}
+  .nt-sel-bar .mbtn{display:none}
+  .nt-sel-bar .mbtn.nt-resend,.nt-sel-bar .mbtn.pri{display:inline-flex}
+  .nt-sel-bar b{flex-basis:100%}
+}

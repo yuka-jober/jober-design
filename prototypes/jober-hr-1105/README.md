@@ -13,13 +13,14 @@
 | `services/hr/` | 인사관리 메인 | `jober.io/tour/hr` |
 | `services/attendance/` | 근태 관리 상세 | `jober.io/tour/attendance` |
 | `services/payroll/` | 인건비 관리 상세 | `jober.io/tour/payroll` |
+| `services/notice/` | 공지 발송 상세 | `jober.io/tour/notice` |
 | `인건비-개발전달-10-11.html` | 인건비 관리 개선안 10~11번 원본 (회원가입 모달, 가입 후 이동 흐름) | 개발 검토용 |
 
 ## 파일
 
-- 페이지 전용 css: `hr-hero.css`(인사관리 메인 히어로 애니메이션), `attendance.css`(상세 페이지 공통 레이아웃 + 근태 목업), `payroll.css`(인건비 상세 + 인사관리 카드 분할 + 회원가입 모달)
+- 페이지 전용 css: `hr-hero.css`(인사관리 메인 히어로 애니메이션), `attendance.css`(상세 페이지 공통 레이아웃 + 근태 목업), `payroll.css`(인건비 상세 + 인사관리 카드 분할 + 회원가입 모달), `alimtalk.css` + `notice.css`(공지 발송 상세)
 - 공통: `v3-shell.css` · `v3-sub.css` · `style.css` · `brand.css` · `type.css` · `hr.css` · `app.js` · `v3-fall.js` · `jober-icons.js` (전체 시안 사이트와 같은 파일)
-- 이미지: `assets/hr/hana-*.png`(하나은행 로고·버튼), `assets/logo-google.svg`, `assets/logo-naver.svg`(간편 가입)
+- 이미지: `assets/hr/hana-*.png`(하나은행 로고·버튼), `assets/hr/notice-title.png` `doc-arrived.png` `tpl-*.png`(공지 알림톡 제목 이미지), `assets/kakao-app.svg`, `assets/jober-logo-white.svg`(공지 목업), `assets/logo-google.svg`, `assets/logo-naver.svg`(간편 가입)
 - 화면 속 이름, 금액, 이메일은 모두 예시 데이터
 
 ## 인사관리 메인 (services/hr/)
@@ -92,3 +93,4 @@
 - 2026-11-12: 인사관리 메인 히어로에서 물건 위 파란 체크 5개 제거(라벨 안 체크와 겹쳐 보여서). 라벨 체크는 유지
 - 2026-11-17: 인건비 관리 최종 수정. 인사관리 메인 인건비 카드를 한 칸 카드 + 3줄 문구로(모바일은 짧은 문구). 인건비 상세: 주요 기능을 제목 아래 두 카드 + 가운데 '+' 배치로, 항목 매핑의 자격수당 미연결 행 삭제, 급여명세서 설명에서 '일괄' 삭제, 사업소득 표 왼쪽 정렬과 열 폭 조정(태블릿 폭에선 축소), 하나은행 섹션 제목·전송 라벨·STEP 3 문구 수정, 하단 안내를 '이용 전 확인해 주세요' 04로 이동, 모바일에서 깨지던 STEP 라벨 제거
 - 2026-11-17: 인사관리 메인 인건비 카드 셋째 줄을 '하나은행 고객은 간편급여이체도 가능해요'로 PC·모바일 통일. 인건비 상세: 히어로 '인건비 관리 체험하기'에 화살표, 주요 기능 설명 '하나은행 고객은 간편급여이체도 가능해요.', 간편급여이체 카드 설명 수정, 꼬리표 '급여이체 목록 전송' → '급여대장 데이터 전송'
+- 2026-12-02: 공지 발송 상세(`services/notice/`) 추가. 히어로(관리자 발송 → 직원 카카오톡 수신), 발송 방식 3탭(메시지 / 메시지+링크 / 메시지+전자문서, 버튼 누르면 페이지 열리는 목업), 공지 확인 및 재알림 1~3단계(자동 전환, 누르면 그 단계로), 공지 템플릿 5종, 전용 템플릿 제작 비용, 가이드 안내, FAQ. 모바일은 관리자·목록 목업을 핵심 열만 실제 크기로 보여 줌. 인사관리 메인 공지 발송 카드의 "자세히 보기"를 이 페이지로 연결

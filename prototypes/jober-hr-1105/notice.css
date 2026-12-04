@@ -392,3 +392,13 @@
   .nt-sel-bar .mbtn.nt-resend,.nt-sel-bar .mbtn.pri{display:inline-flex}
   .nt-sel-bar b{flex-basis:100%}
 }
+/* 재알림 2·3단계 버튼: 새로운 문서 발송은 다른 버튼처럼 테두리만, 3단계 알림 재전송은 파랑으로 채움 */
+.nt-sel-bar .mbtn.pri{background:#fff;border-color:var(--blue);color:var(--blue)}
+.nt-list[data-s="3"] .nt-sel-bar .nt-resend{background:var(--blue);border-color:var(--blue);color:#fff}
+/* 2단계: 발신 메시지 옆 전체 선택 체크를 누르는 느낌 */
+.nt-list[data-s="2"] .nt-cbh .cb{animation:ntAll 1.2s ease-out .2s both}
+@keyframes ntAll{0%{box-shadow:0 0 0 0 rgba(24,144,255,.45)}60%{box-shadow:0 0 0 8px rgba(24,144,255,0)}100%{box-shadow:0 0 0 8px rgba(24,144,255,0)}}
+@media (prefers-reduced-motion:reduce){.nt-list[data-s="2"] .nt-cbh .cb{animation:none}}
+/* 공지 템플릿: 본문은 6줄까지 보이고 아래는 흐리게 잘라 카드 세로를 줄인다 */
+.nt-tpl .nt-talk-bd{max-height:148px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.nt-tpl .nt-talk-ft{display:none}

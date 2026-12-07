@@ -404,3 +404,11 @@
 .nt-list[data-s="2"] .nt-cbh .cb{animation:ntAll 1.2s ease-out .2s both}
 @keyframes ntAll{0%{box-shadow:0 0 0 0 rgba(24,144,255,.45)}60%{box-shadow:0 0 0 8px rgba(24,144,255,0)}100%{box-shadow:0 0 0 8px rgba(24,144,255,0)}}
 @media (prefers-reduced-motion:reduce){.nt-list[data-s="2"] .nt-cbh .cb{animation:none}}
+/* 공지 템플릿: 투표 안내만 본문을 카드 안에서 스크롤. 카드 높이는 나머지 넷 중 가장 긴 것에 맞춰진다 */
+.nt-tpl-scroll .nt-talk{min-height:0}
+.nt-tpl-scroll .nt-talk-bd{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#C9CED8 transparent}
+/* 공지 템플릿: 본문 줄 간격과 하단 고지 문구를 살짝 좁혀 다섯 장 높이를 함께 줄인다 */
+.nt-tpl .nt-talk-bd{line-height:18px;padding-bottom:12px}
+.nt-tpl .nt-talk-ft{padding-top:0;font-size:12px;line-height:18px}
+/* 투표 안내 스크롤 힌트: 아래 20px만 흐리게, 끝까지 내리면 마지막 줄이 여백 위로 올라와 선명 */
+.nt-tpl-scroll .nt-talk-bd{padding-bottom:24px;-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent);mask-image:linear-gradient(#000 calc(100% - 20px),transparent)}

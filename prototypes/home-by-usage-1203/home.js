@@ -145,6 +145,7 @@ function renderSub() {
 /* 실서비스 상단바 그대로 — 검색 범위 칩 · 알림 · 포인트 · 발송하기 */
 function renderTopbar() {
   document.getElementById('topbar').innerHTML = `
+    <button class="icon-btn icon-btn-lg tb-menu" aria-label="메뉴" data-nav-open>${ic('menu-outlined', 'icon-lg')}</button>
     <div class="tb-search">
       <span class="tb-scope">서식${ic('down-outlined')}</span>
       <span class="tb-scope">전체 검색</span>
@@ -152,9 +153,10 @@ function renderTopbar() {
       ${ic('search-outlined')}
     </div>
     <span class="spacer"></span>
+    <button class="icon-btn icon-btn-lg tb-search-btn" aria-label="검색">${ic('search-outlined', 'icon-lg')}</button>
     <button class="icon-btn icon-btn-lg tb-bell" aria-label="알림">${ic('bell-outlined', 'icon-lg')}</button>
     <button class="btn btn-lg btn-default tb-point">${ic('point-coin')}<b>0P</b><span class="tb-charge">충전</span></button>
-    <button class="btn btn-lg tb-send">${ic('send-outlined')}발송하기</button>`;
+    <button class="btn btn-lg tb-send">${ic('send-outlined')}<span class="tb-send-label">발송하기</span></button>`;
 }
 
 /* ── 홈: 영역별 섹션 ─────────────────── */
@@ -480,7 +482,7 @@ function renderDocList() {
         <span class="dl-page">${ic('left-outlined')}<span class="dl-page-num">1</span>/ 1${ic('right-outlined')}</span>
       </div>
     </div>
-    <img class="dl-shot" src="img/sent-table.webp" alt="기존 보낸문서 표 (실서비스 캡처)">
+    <div class="dl-shot-wrap"><img class="dl-shot" src="img/sent-table.webp" alt="기존 보낸문서 표 (실서비스 캡처)"></div>
   </div>`;
 }
 document.getElementById('content').addEventListener('click', e => {
@@ -541,7 +543,12 @@ function renderContent() {
 function render() { renderRail(); renderSub(); renderTopbar(); renderContent(); }
 
 /* ── 이벤트 ──────────────────────────── */
+/* 모바일 — 레일은 상단바 메뉴 버튼으로 여닫는다. 메뉴를 고르면 닫힌다 */
+const setNav = open => document.getElementById('app').classList.toggle('is-nav-open', open);
 document.getElementById('app').addEventListener('click', e => {
+  if (e.target.closest('[data-nav-open]')) { setNav(true); return; }
+  if (e.target.closest('.nav-scrim')) { setNav(false); return; }
+  if (e.target.closest('.rail [data-page]')) setNav(false);
   if (e.target.closest('[data-close-kakao]')) { state.kakao = true; renderContent(); return; }
   const target = e.target.closest('[data-page], [data-item]');
   if (!target) return;
@@ -609,6 +616,24 @@ editEl.addEventListener('dragover', e => {
   const r = li.getBoundingClientRect();
   li.parentNode.insertBefore(dragging, e.clientY > r.top + r.height / 2 ? li.nextSibling : li);
 });
+/* 모바일 — 손가락은 끌어 놓기 이벤트가 없어서, 손잡이를 잡고 움직이면 같은 방식으로 자리를 바꾼다 */
+editEl.addEventListener('touchstart', e => {
+  const grip = e.target.closest('.grip');
+  if (grip) { dragging = grip.closest('li'); dragging.classList.add('is-dragging'); }
+}, { passive: true });
+editEl.addEventListener('touchmove', e => {
+  if (!dragging) return;
+  e.preventDefault();
+  const y = e.touches[0].clientY;
+  const li = [...dragging.parentNode.children].find(el => {
+    const r = el.getBoundingClientRect();
+    return el !== dragging && y > r.top && y < r.bottom;
+  });
+  if (!li) return;
+  const r = li.getBoundingClientRect();
+  li.parentNode.insertBefore(dragging, y > r.top + r.height / 2 ? li.nextSibling : li);
+}, { passive: false });
+editEl.addEventListener('touchend', () => { if (dragging) dragging.classList.remove('is-dragging'); dragging = null; });
 editEl.addEventListener('click', e => {
   if (e.target === editEl || e.target.closest('[data-edit-close]')) { closeHomeEdit(); return; }
   const w = e.target.closest('[data-wide]');

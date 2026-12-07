@@ -90,7 +90,9 @@ def build():
         body = re.sub(r'\n\s*', '', body)
         symbols.append(f'<symbol id="{icon_id}" viewBox="{viewbox}">{body}</symbol>')
 
-    sprite = ('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n'
+    # display:none 이면 심볼 안의 그라데이션(point-coin 등)이 안 그려진다 — 크기 0 으로 숨긴다
+    sprite = ('<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" '
+              'style="position:absolute;width:0;height:0;overflow:hidden">\n'
               + '\n'.join(symbols) + '\n</svg>\n')
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

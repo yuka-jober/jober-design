@@ -21,7 +21,7 @@ Palette          Main Token              Semantic Token
 ## 파일
 - `tokens.css` — 단일 진실 공급원. **반드시 먼저 로드.**
 - `components.css` — tokens.css에 의존. 그다음 로드.
-- `assets/icons.svg` — 아이콘 스프라이트 834개. **직접 수정 금지 (빌드 산출물).**
+- `assets/icons.svg` — 아이콘 스프라이트 837개. **직접 수정 금지 (빌드 산출물).**
 - `assets/icons.js` — 같은 스프라이트를 문서에 심어주는 스크립트. **화면에서는 이쪽을 쓴다.**
 - `icon/` — Figma export 원본. **스프라이트의 소스이므로 지우지 않는다.** 아이콘 추가/교체는 여기에 넣는다.
 - `build-icons.py` — `icon/` → `assets/icons.svg` 빌드. 아이콘 바꾸면 재실행.
@@ -46,12 +46,19 @@ Palette          Main Token              Semantic Token
 - **Neutral 면:** `--color-surface`(흰색) `--color-surface-sub`(#fafafa) `--color-bg-base`(4%) `--color-bg-light`(2%)
   `--color-page`(불투명 페이지 바닥) `--color-surface-veil`(그라데이션 위 반투명 흰 면)
 - **Brand:** `--color-hero-gradient` — 홈 히어로 배경 (sky blue → green)
+  `--color-send-gradient` — 상단바 발송하기 버튼 (파랑 → 분홍, 실서비스 값 그대로)
 - **Accent Surface:** `--color-accent-{blue|cyan|purple|orange|lilac}-bg / -fg`
   옅게 강조하는 면 (`-bg` 배경, `-fg` 그 위 아이콘·텍스트).
   blue·cyan·purple·orange 는 팔레트 1단계로 **아이콘 타일**용,
   lilac 은 2단계로 **넓은 안내 패널** 배경용 — 넓은 면은 한 단계 진해야 면으로 읽힌다
+- **Feature:** `--color-feature-doc`(cyan-5) `--color-feature-tpl`(purple-5) — 실서비스 홈 "주요 기능" 아이콘 색
+  (문서 보내기 · 서식 만들기). 카톡 보내기는 `kakao` 아이콘 그대로
+- **Avatar:** `--color-avatar-me-bg / -fg` — 내 프로필 아바타(산호색 면 + 흰 이니셜, 실서비스와 같은 red-3)
+  `--color-avatar-person-bg`(blue-3) `--color-avatar-company-bg`(green-3) `--color-avatar-icon-fg` — 연락처·직원 기본 아바타.
+  실서비스는 **이니셜을 쓰지 않고** 사람은 `user-outlined`, 회사는 `bank-outlined` 아이콘만 흰색으로 얹는다
 - **Inverse:** `--color-on-primary` `--color-on-warning` `--color-scrim`
-- **Social Brand:** `--color-kakao` / `--color-on-kakao` — 카카오. 브랜드 가이드상 색 고정이라
+  어두운 바탕: `--color-surface-inverse` `--color-text-inverse / -inverse-secondary` `--color-border-inverse`
+- **Social Brand:** `--color-kakao` / `--color-on-kakao` — 카카오. `--color-kakao-chat-bg` 는 알림톡 미리보기용 대화방 바탕. 브랜드 가이드상 색 고정이라
   `currentColor` 나 테마 변경의 영향을 받지 않는다
   `--color-jober` / `--color-on-jober` — 자버 알림톡 프로필(검정 바탕 + 흰 워드마크). 마찬가지로 고정
 - **Functional:** `--color-{info|success|warning|error}` + 각각 `-hover / -active / -outline / -bg / -border`
@@ -59,6 +66,7 @@ Palette          Main Token              Semantic Token
 
 ### Typography
 - **폰트:** `--font-base` — 한글 Spoqa Han Sans Neo, 라틴/숫자는 시스템 산세리프(SF Pro Text)
+  `--font-spoqa` — 라틴까지 Spoqa (실서비스 스페이스 아바타 이니셜처럼 실서비스 글꼴을 따라야 할 때만)
 - **크기 10단:** `--fs-11 / -12 / -14 / -16 / -20 / -24 / -30 / -38 / -46 / -56`
 - **굵기 3단:** `--fw-regular`(400) `--fw-medium`(500) `--fw-bold`(700)
 - **행간:** `--lh-base`(1.6, 본문) · `--lh-tight`(1.3, 여러 줄 큰 제목)
@@ -70,13 +78,14 @@ Palette          Main Token              Semantic Token
   ```
 
 ### Icon
-- **크기:** `--icon-sm`(14) `--icon-md`(16, 기본) `--icon-lg`(20) `--icon-xl`(24)
+- **크기:** `--icon-xs`(10, 작은 보조 화살표) `--icon-sm`(14) `--icon-md`(16, 기본) `--icon-lg`(20) `--icon-xl`(24)
 - **액센트:** `--icon-accent` — TwoTone 아이콘의 강조색. 기본값은 `--color-primary`
 
 ### 그 외
 - **radius:** `--r-xs`(2) `--r-sm`(4) `--r-md`(6, 기본) `--r-lg`(8) `--r-xl`(12)
-  `--r-2xl`(16, 카드) `--r-3xl`(20, 히어로·큰 패널) `--r-full`
-- **shadow:** `--shadow-1`~`--shadow-4`
+  `--r-2xl`(16, 카드) `--r-3xl`(20, 히어로·큰 패널) `--r-full` `--r-avatar`(40%, 연락처·직원 아바타)
+- **shadow:** `--shadow-1`~`--shadow-4` — 1~3 은 가까운 그림자 + 넓고 옅은 그림자 2겹(좁은 한 겹은 촌스러워 보여서)
+  `--shadow-rail` — 왼쪽 레일 카드 (사방으로 옅게, 실서비스 값 그대로)
 - **motion:** `--motion-fast`(100ms) `--motion-standard`(200ms) `--motion-slow`(300ms),
   `--ease-enter / -exit / -standard`
 - **form control:** `--control-h-sm`(24) `--control-h`(32) `--control-h-lg`(40) `--control-h-xl`(48),
@@ -103,11 +112,15 @@ Palette          Main Token              Semantic Token
 - **Menu:** `.menu .menu-header .menu-item` (+ `.is-selected .is-danger`)
 - **Badge:** `.badge` + `.badge-sm/md/lg` + `.badge-pill`
   + `.badge-fill-*` / `.badge-weak-*` (primary/success/warning/error/neutral)
+    (`-weak` 는 테두리 없이 옅은 면만)
 - **Alert:** `.alert` + `.alert-info/-success/-warning/-error` + `.alert-icon`
 - **Dialog:** `.dialog-overlay .dialog .dialog-title .dialog-desc .dialog-actions` (+ `.is-open`)
+- **Drawer:** `.drawer-overlay .drawer .drawer-head .drawer-title .drawer-body .drawer-foot` (+ `.is-open`, 넓게 `.drawer-lg`) — 오른쪽에서 열리는 상세 패널
+- **Tabs:** `.tabs .tab` (+ `.is-selected`) — 밑줄 탭
 - **Toast:** `.toast-container .toast` + `.toast-icon` + `.toast-success/-warning/-error/-info`
   (+ `.toast-with-action` `.toast-action`)
 - **Avatar:** `.avatar` + `.avatar-xs/sm/md/lg/xl` + `.avatar-rounded`
+  + 기본 아바타 `.avatar-person` / `.avatar-company` (안에 `user-outlined` / `bank-outlined` 아이콘)
 - **Icon:** `.icon` + `.icon-sm/lg/xl` + 액센트 `.icon-accent-success/-warning/-error`
 - **Divider:** `.divider` / `.divider-vertical`
 
@@ -136,9 +149,11 @@ Ant Design 아이콘 세트(Figma export) + 커스텀 아이콘. 스프라이트
 
 - **이름 규칙:** PascalCase 파일명 → kebab-case 심볼 id
   (`HomeOutlined.svg` → `home-outlined`, `HeartTwoTone.svg` → `heart-twotone`)
-- **테마별 개수:** outlined 443 · filled 231 · twotone 151 · 커스텀 9 (총 834)
-  커스텀: `divider` `form-document` `jober-wordmark` `kakao` `linear-question` `paper-airplane-document`
-  `remove-duplicate` `sidebar-outlined`(사이드바 접기·펼치기) `tooltip`
+- **테마별 개수:** outlined 443 · filled 231 · twotone 151 · 커스텀 12 (총 837)
+  커스텀: `ai-sparkle`(레일 AI, 24px) `divider` `form-document` `jober-wordmark` `kakao`
+  `kakao-talk-outlined`(레일 카톡, 24px) `linear-question` `paper-airplane-document`
+  `point-coin`(상단바 포인트, 그라데이션 고정색) `remove-duplicate` `sidebar-outlined`(사이드바 접기·펼치기) `tooltip`
+  레일·상단바 아이콘은 실서비스와 같은 것을 쓴다 — 나머지 레일 아이콘은 Ant outlined 와 모양이 같다
 - **색:** 단색 아이콘은 `currentColor`라 부모 `color`를 따라간다. 아이콘에 색을 직접 칠하지 말고
   **부모 요소의 `color`를 바꾼다.**
 - **TwoTone:** 액센트가 `--icon-accent`(기본 primary)라 브랜드 색을 바꾸면 함께 따라온다.

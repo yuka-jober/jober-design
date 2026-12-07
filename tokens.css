@@ -182,6 +182,7 @@
   /* Brand — 외부 서비스 고정 색. 브랜드 가이드상 바꾸지 않는다 */
   --palette-kakao-yellow: #FAE100;
   --palette-kakao-ink:    #371D1E;
+  --palette-kakao-chat:   #B2C7DA;
 
   /* Black — 알파 단계. 배경색이 비쳐야 하는 중립 요소에 사용 */
   --palette-black-2:   rgba(0, 0, 0, 0.02);
@@ -254,6 +255,8 @@
   --color-hero-gradient: linear-gradient(160deg,
                            var(--palette-blue-2) 0%,
                            var(--palette-green-2) 100%);
+  /* 상단바 발송하기 버튼 — 실서비스 값 그대로 (팔레트 밖 색) */
+  --color-send-gradient: linear-gradient(264deg, #2e85df -29.24%, #ff62ef 175.37%);
 
   /* Accent Surface — 아이콘 타일·안내 카드처럼 옅게 강조하는 면.
      -bg 는 배경, -fg 는 그 위에 얹는 아이콘·텍스트 색 */
@@ -269,8 +272,24 @@
      1단계로는 흰 카드 위에서 면으로 읽히지 않는다 */
   --color-accent-lilac-bg:  var(--palette-geekblue-2);
   --color-accent-lilac-fg:  var(--palette-geekblue-6);
+  /* 주요 기능 아이콘 — 실서비스 홈 "주요 기능" 메뉴 아이콘 색 그대로 (문서 보내기 cyan-5, 서식 만들기 purple-5).
+     카톡 보내기는 kakao 아이콘(고정색)을 쓴다 */
+  --color-feature-doc:  var(--palette-cyan-5);
+  --color-feature-tpl:  var(--palette-purple-5);
+  /* 내 프로필 아바타 — 실서비스 레일 하단의 산호색 네모 + 흰 이니셜 */
+  --color-avatar-me-bg: var(--palette-red-3);
+  --color-avatar-me-fg: var(--palette-gray-1);
+  /* 연락처·직원 기본 아바타 — 실서비스 그대로 이니셜 없이 아이콘만 (사람 하늘색 + user, 회사 연두 + bank) */
+  --color-avatar-person-bg:  var(--palette-blue-3);
+  --color-avatar-company-bg: var(--palette-green-3);
+  --color-avatar-icon-fg:    var(--palette-gray-1);
 
   /* Inverse / On-Color */
+  /* 어두운 바탕 — 시안 비교 문서처럼 밝은 목업을 띄워 보여 줄 때 */
+  --color-surface-inverse:        var(--palette-gray-11);
+  --color-text-inverse:           var(--palette-gray-1);
+  --color-text-inverse-secondary: var(--palette-gray-6);
+  --color-border-inverse:         var(--palette-gray-9);
   --color-on-primary: var(--palette-gray-1);
   --color-on-warning: var(--palette-black-85);  /* gold 배경은 밝아서 흰 글씨가 읽히지 않는다 */
   --color-scrim:      var(--palette-black-45);
@@ -282,6 +301,7 @@
   --color-kakao:        var(--palette-kakao-yellow);
   --color-on-kakao:     var(--palette-kakao-ink);
   --color-kakao-subtle: var(--palette-gold-1);  /* 흰 카드들 사이에서 카톡 카드만 띄울 때 */
+  --color-kakao-chat-bg: var(--palette-kakao-chat); /* 카톡 대화방 바탕 — 알림톡 미리보기 폰 화면 */
 
   /* Social Brand — 자버 프로필 (검정 바탕 + 흰 워드마크, 테마와 무관하게 고정) */
   --color-jober:    var(--palette-gray-13);
@@ -327,6 +347,8 @@
 
   --font-base: -apple-system, BlinkMacSystemFont, 'Spoqa Han Sans Neo',
                'Segoe UI', Roboto, sans-serif;
+  /* 라틴까지 Spoqa — 실서비스 스페이스 아바타 이니셜처럼 실서비스 글꼴을 그대로 따라야 할 때만 */
+  --font-spoqa: 'Spoqa Han Sans Neo', sans-serif;
 
   /* Font Size — 첨부 자료의 10단 스케일 */
   --fs-11: 11px;
@@ -365,18 +387,22 @@
   --r-2xl:  16px;  /* 카드 */
   --r-3xl:  20px;  /* 히어로·큰 패널 */
   --r-full: 9999px;
+  --r-avatar: 40%;   /* 연락처·직원 아바타 — 실서비스 값 (크기 따라 같이 둥글어진다) */
 
 
   /* ==========================================
      SHADOW
      ========================================== */
 
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.09);
-  --shadow-3: 0 4px 12px rgba(0, 0, 0, 0.12);
+  /* 1~3 은 가까운 그림자 + 넓고 옅은 그림자 2겹 — 한 겹짜리 좁은 그림자는 촌스러워 보인다 */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-3: 0 4px 8px rgba(0, 0, 0, 0.04), 0 16px 40px rgba(0, 0, 0, 0.08);
   --shadow-4: 0 3px 6px -4px rgba(0, 0, 0, 0.12),
               0 6px 16px rgba(0, 0, 0, 0.08),
               0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  /* 왼쪽 레일 카드 — 실서비스 값 그대로. 사방으로 옅게 번진다 */
+  --shadow-rail: 0 0 8px 2px rgba(0, 0, 0, 0.05);
 
 
   /* ==========================================
@@ -415,6 +441,7 @@
      ICON
      ========================================== */
 
+  --icon-xs: 10px;   /* 아주 작은 보조 화살표 — 레일 묶음 접기 등 */
   --icon-sm: 14px;
   --icon-md: 16px;   /* 기본 — 버튼·메뉴·인풋 안 */
   --icon-lg: 20px;

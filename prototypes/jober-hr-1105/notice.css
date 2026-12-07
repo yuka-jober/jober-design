@@ -400,16 +400,14 @@
 .nt-list[data-s="3"] .nt-sel-bar .nt-resend:after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--blue);opacity:0;pointer-events:none;animation:ntTap2 1.6s ease-out both}
 @keyframes ntTap2{0%,33%{opacity:0;transform:scale(.4)}38%{opacity:.35;transform:scale(.7)}58%{opacity:0;transform:scale(4)}100%{opacity:0;transform:scale(4)}}
 @media (prefers-reduced-motion:reduce){.nt-list[data-s="3"] .nt-sel-bar .nt-resend,.nt-list[data-s="3"] .nt-sel-bar .nt-resend:after{animation:none}}
-/* 2단계: 발신 메시지 옆 전체 선택 체크가 눌리고(0.2~0.6초) → 체크 → 세 줄이 차례로 체크(0.8, 1.0, 1.2초) → 선택 버튼 줄이 나타남(1.4초) */
+/* 2단계: 발신 메시지 옆 전체 선택 체크가 눌리고(0.2~0.6초) → 체크되는 순간 세 줄이 동시에 체크 → 선택 버튼 줄이 나타남(0.9초) */
 .nt-list[data-s="2"] .cb{animation:ntCk .2s ease both}
 .nt-list[data-s="2"] .cb:after{animation:ntCkM .2s ease both}
 .nt-list[data-s="2"] .nt-cbh .cb{animation:ntCbPress .4s ease .2s both,ntCbRing .7s ease-out .3s both,ntCk .2s ease .6s both}
 .nt-list[data-s="2"] .nt-cbh .cb:after{animation-delay:.6s}
-.nt-list[data-s="2"] tbody tr:nth-child(2) .cb,.nt-list[data-s="2"] tbody tr:nth-child(2) .cb:after,.nt-list[data-s="2"] tbody tr:nth-child(2) td{animation-delay:.8s}
-.nt-list[data-s="2"] tbody tr:nth-child(4) .cb,.nt-list[data-s="2"] tbody tr:nth-child(4) .cb:after,.nt-list[data-s="2"] tbody tr:nth-child(4) td{animation-delay:1s}
-.nt-list[data-s="2"] tbody tr:nth-child(5) .cb,.nt-list[data-s="2"] tbody tr:nth-child(5) .cb:after,.nt-list[data-s="2"] tbody tr:nth-child(5) td{animation-delay:1.2s}
+.nt-list[data-s="2"] tbody .cb,.nt-list[data-s="2"] tbody .cb:after,.nt-list[data-s="2"] tbody td{animation-delay:.6s}
 .nt-list[data-s="2"] tbody td{animation:ntRowOn .2s ease both}
-.nt-list[data-s="2"] .nt-sel-bar,.nt-list[data-s="2"] .nt-list-sum .b{animation:ntShow .3s ease 1.4s both}
+.nt-list[data-s="2"] .nt-sel-bar,.nt-list[data-s="2"] .nt-list-sum .b{animation:ntShow .3s ease .9s both}
 @keyframes ntCk{from{background:#fff;box-shadow:inset 0 0 0 1.4px #CFCFCF}to{background:var(--blue);box-shadow:none}}
 @keyframes ntCkM{from{opacity:0}to{opacity:1}}
 @keyframes ntCbPress{0%,100%{transform:none}50%{transform:scale(.8)}}

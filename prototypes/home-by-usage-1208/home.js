@@ -196,7 +196,7 @@ function renderSub() {
 
 /* ── 상단바 ──────────────────────────── */
 /* 2차 상단바 — 팀에서 받은 시안대로: 연락처 검색 · 그 옆 사용 가이드 · 알림 · 맨 오른쪽 계정(인사말).
-   발송하기 버튼과 포인트는 뺐다 */
+   발송하기 버튼은 뺐다. 포인트·충전은 1차(실서비스) 그대로 — 빠지면 안 됨 (유카) */
 function renderTopbar() {
   document.getElementById('topbar').innerHTML = `
     <button class="tb-space">주식회사 자버${ic('down-outlined', 'tb-chev')}</button>
@@ -209,6 +209,7 @@ function renderTopbar() {
     <a class="btn btn-lg tb-guide" href="https://guide.jober.io/ko" target="_blank" rel="noopener">${ic('read-outlined')}사용 가이드</a>
     <span class="spacer"></span>
     <button class="icon-btn icon-btn-lg tb-bell" aria-label="알림">${ic('bell-outlined', 'icon-lg')}</button>
+    <button class="btn btn-lg btn-default tb-point">${ic('point-coin')}<b>0P</b><span class="tb-point-charge">충전</span></button>
     <button class="btn btn-lg tb-charge">${ic('credit-card-filled', 'icon-lg')}충전</button>
     <button class="icon-btn icon-btn-lg tb-me-btn" data-tb-pop="account" aria-label="내 계정" aria-haspopup="menu">${ic('user-outlined', 'icon-lg')}</button>
     <button class="tb-account" data-tb-pop="account" aria-haspopup="menu">

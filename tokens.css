@@ -234,6 +234,7 @@
 
   /* Neutral — Text */
   --color-text:           var(--palette-black-85);
+  --color-text-sub:       var(--palette-black-65);   /* 본문보다 한 단계 옅은 긴 글 (미리보기 본문 등) */
   --color-text-secondary: var(--palette-black-45);
   --color-disabled:       var(--palette-black-25);
 
@@ -257,6 +258,9 @@
                            var(--palette-green-2) 100%);
   /* 상단바 발송하기 버튼 — 실서비스 값 그대로 (팔레트 밖 색) */
   --color-send-gradient: linear-gradient(264deg, #2e85df -29.24%, #ff62ef 175.37%);
+  /* 히어로 배경 — jober-site(1019) 소개 페이지 배경 색 중 하늘 → 라일락 두 색만 (색이 많으면 탁해져서).
+     흐림(filter: blur)을 걸어 흰 면 위의 가상 요소에 깐다 (home-by-usage-1208 의 .hero-simple::before 참고) */
+  --color-hero-mesh: linear-gradient(100deg, rgba(150, 175, 249, 0.45), rgba(206, 173, 249, 0.45));
 
   /* Accent Surface — 아이콘 타일·안내 카드처럼 옅게 강조하는 면.
      -bg 는 배경, -fg 는 그 위에 얹는 아이콘·텍스트 색 */

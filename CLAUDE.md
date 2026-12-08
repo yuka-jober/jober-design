@@ -41,12 +41,13 @@ Palette          Main Token              Semantic Token
 
 ### Semantic Color (실제 코드에서 사용)
 - **Primary:** `--color-primary / -hover / -active / -bg / -border / -outline`
-- **Neutral 텍스트:** `--color-text`(black 85%) `--color-text-secondary`(45%) `--color-disabled`(25%)
+- **Neutral 텍스트:** `--color-text`(black 85%) `--color-text-sub`(65%, 한 단계 옅은 긴 글) `--color-text-secondary`(45%) `--color-disabled`(25%)
 - **Neutral 경계:** `--color-border`(15%) `--color-border-split`(6%)
 - **Neutral 면:** `--color-surface`(흰색) `--color-surface-sub`(#fafafa) `--color-bg-base`(4%) `--color-bg-light`(2%)
   `--color-page`(불투명 페이지 바닥) `--color-surface-veil`(그라데이션 위 반투명 흰 면)
 - **Brand:** `--color-hero-gradient` — 홈 히어로 배경 (sky blue → green)
   `--color-send-gradient` — 상단바 발송하기 버튼 (파랑 → 분홍, 실서비스 값 그대로)
+  `--color-hero-mesh` — 하늘 → 라일락 두 색 그라데이션 (흰 데 없이 면 전체, jober-site 배경 색에서 가져옴). 흰 면 위 가상 요소에 깔고 blur 를 건다
 - **Accent Surface:** `--color-accent-{blue|cyan|purple|orange|lilac}-bg / -fg`
   옅게 강조하는 면 (`-bg` 배경, `-fg` 그 위 아이콘·텍스트).
   blue·cyan·purple·orange 는 팔레트 1단계로 **아이콘 타일**용,
@@ -116,6 +117,7 @@ Palette          Main Token              Semantic Token
 - **Alert:** `.alert` + `.alert-info/-success/-warning/-error` + `.alert-icon`
 - **Dialog:** `.dialog-overlay .dialog .dialog-title .dialog-desc .dialog-actions` (+ `.is-open`)
 - **Drawer:** `.drawer-overlay .drawer .drawer-head .drawer-title .drawer-body .drawer-foot` (+ `.is-open`, 넓게 `.drawer-lg`) — 오른쪽에서 열리는 상세 패널
+- **Sheet:** `.sheet-overlay .sheet .sheet-head .sheet-title .sheet-body` (+ `.is-open`) — 아래에서 올라오는 모바일 바텀시트
 - **Tabs:** `.tabs .tab` (+ `.is-selected`) — 밑줄 탭
 - **Toast:** `.toast-container .toast` + `.toast-icon` + `.toast-success/-warning/-error/-info`
   (+ `.toast-with-action` `.toast-action`)
@@ -123,6 +125,7 @@ Palette          Main Token              Semantic Token
   + 기본 아바타 `.avatar-person` / `.avatar-company` (안에 `user-outlined` / `bank-outlined` 아이콘)
 - **Icon:** `.icon` + `.icon-sm/lg/xl` + 액센트 `.icon-accent-success/-warning/-error`
 - **Divider:** `.divider` / `.divider-vertical`
+- **Empty:** `.empty` — 목록·표가 비었을 때. 안에 아이콘(`inbox-outlined` 등) + 문구 한 줄
 
 ## 아이콘
 

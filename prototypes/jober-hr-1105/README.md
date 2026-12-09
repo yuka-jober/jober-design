@@ -19,7 +19,7 @@
 
 ## 파일
 
-- 페이지 전용 css: `hr-hero.css`(인사관리 메인 히어로 애니메이션), `attendance.css`(상세 페이지 공통 레이아웃 + 근태 목업), `payroll.css`(인건비 상세 + 인사관리 카드 분할 + 회원가입 모달), `leave.css`(연차 관리 상세 — 사용 현황·연차 설정 탭·조직도·직원 모바일 화면 목업), `alimtalk.css` + `notice.css`(공지 발송 상세)
+- 페이지 전용 css: `hr-hero.css`(인사관리 메인 히어로 애니메이션), `attendance.css`(상세 페이지 공통 레이아웃 + 근태 목업), `payroll.css`(인건비 상세 + 인사관리 카드 분할 + 회원가입 모달), `leave.css`(연차 관리 상세 — 사용 현황·연차 설정 탭·조직도·직원 모바일 화면 목업), `alimtalk.css` + `notice.css`(공지 발송 상세), `notice-v2.css`(공지 발송 2차 시안 `index-v2.html` 전용)
 - 공통: `v3-shell.css` · `v3-sub.css` · `style.css` · `brand.css` · `type.css` · `hr.css` · `app.js` · `v3-fall.js` · `jober-icons.js` (전체 시안 사이트와 같은 파일)
 - 이미지: `assets/hr/hana-*.png`(하나은행 로고·버튼), `assets/hr/notice-title.png` `doc-arrived.png` `tpl-*.png`(공지 알림톡 제목 이미지), `assets/kakao-app.svg`, `assets/jober-logo-white.svg`(공지 목업), `assets/logo-google.svg`, `assets/logo-naver.svg`(간편 가입)
 - 화면 속 이름, 금액, 이메일은 모두 예시 데이터
@@ -102,3 +102,4 @@
 - 2026-12-07: 공지 템플릿 카드 높이 줄임(PC 453 → 389px). 투표 안내만 본문이 카드 안에서 스크롤(아래 살짝 흐림), 나머지 넷은 본문 전부 보임. 템플릿 본문 줄 간격 18px, 명절 선물 하단 고지 문구 12px
 - 2026-12-07: 재알림 2단계에 전체 선택 장면. 처음엔 체크가 비어 있다가 발신 메시지 옆 체크가 눌리고(살짝 들어가고 물결) 체크 → 미확인 세 줄이 차례로 체크(줄 배경 연한 파랑) → "선택된 3개의 항목을" 버튼 줄이 나타남. 약 1.7초, 동작 줄이기 설정이면 바로 완료 상태
 - 2026-12-07: 재알림 2단계 전체 선택 장면 수정. 전체 선택 체크가 눌리는 순간 아래 세 줄이 동시에 체크되고, 이어서 선택 버튼 줄이 나타남(약 1.2초)
+- 2026-12-10: 공지 발송 2차 기획안 시안 `services/notice/index-v2.html` 추가(기존 `index.html`은 그대로). 히어로(발송 목록 + 확인/미확인 필터, 카카오톡 수신, 아래로 이어지게 잘림), 왜 자버인가요 비교 5줄, 발송 방식 카드 3장, 공지 확인 및 재알림(미확인 필터 고정, 애니메이션 없음), 검정 섹션 공지 템플릿 5종, 시작 방법, FAQ. 전용 css `notice-v2.css`(notice.css 다음에 로드), 문서 도착 안내 이미지 `assets/hr/contract-arrived.png`

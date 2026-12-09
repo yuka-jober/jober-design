@@ -1,0 +1,169 @@
+/* 공지 발송 v2 (2026-12-09 기획 2차 수정안): notice.css 뒤에 로드, 새 구성에 필요한 것만 */
+
+/* 히어로: 발송 목록 표 + 구성원 카톡 수신 화면 */
+.nt2-hv{--blue:var(--jb-primary);display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start;margin-top:56px;padding:40px;border-radius:var(--r-card);background:var(--soft);text-align:left}
+.nt2-hv .nt2-list .app-main{padding:20px 20px 24px}
+.nt-list td.nt2-doc{color:var(--blue);font-weight:600}
+.nt-list .nt-ckt svg{width:13px;height:13px;margin-right:6px;vertical-align:-2px;color:#9AA0A8}
+.nt2-hv .nt-filter{right:-8px}
+.nt2-hv .nt-phone{align-self:stretch}
+
+/* 발송 방식: 흰 카드 3장, 카드마다 알림톡 미리보기 + 받는 흐름 */
+.nt2-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.nt2-way{display:flex;flex-direction:column;padding:32px;border-radius:var(--r-card);background:#fff;box-shadow:0 24px 56px rgba(31,42,90,.09),0 4px 14px rgba(31,42,90,.05)}
+.nt2-way h4{margin:0;font-size:24px;line-height:1.35;letter-spacing:-.03em;font-weight:600;color:var(--ink)}
+.nt2-way>p:not(.nt2-flow){margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--body)}
+.nt2-way-vis{display:flex;flex:1;margin-top:28px}
+.nt2-way-vis .nt-room{width:100%;padding:16px 16px 20px;border-radius:24px;box-shadow:none}
+.nt2-way .nt-talk-bd b{font-weight:600}
+.nt2-flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:20px 0 0;padding-top:20px;border-top:1px solid #ECEEF2;font-size:15px;font-weight:600;color:var(--ink)}
+.nt2-flow svg{width:14px;height:14px;color:#B7BCC6}
+
+/* 공지 확인 및 재알림: 왼쪽 설명 + 오른쪽 발송 목록(1 미확인 필터 → 2 전체 선택 → 3 재전송 반복) */
+.nt2-re{display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;align-items:center}
+.nt2-checks{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px}
+.nt2-checks li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;color:var(--ink)}
+.nt2-checks svg{width:20px;height:20px;flex:none;color:#3F5BC4}
+.nt2-re-list{--blue:var(--jb-primary)}
+.nt2-re-list .app-main{padding:20px}
+.nt2-re-list .nt-filter{right:0}
+.nt2-re-list .nt-sel-bar{flex-wrap:wrap}
+.nt2-re+.wrap .nt-note{margin-top:24px}
+
+/* 공지 템플릿: 검정 큰 섹션 */
+.nt2-dark{padding:80px 64px;border-radius:40px;background:var(--ink);color:#fff}
+.nt2-dark .at-ey{color:var(--peri)!important}
+.nt2-dark .at-copy h3{color:#fff!important}
+.nt2-dark .at-lead{color:#9C9CA3!important}
+.nt2-dark .nt-tpl{background:#B2C7DA}
+.nt2-dark .nt-tpl-h{color:#1F2A35}
+.nt2-tpl-go{display:flex;justify-content:center;margin-top:40px}
+.nt2-dark .nt2-tpl-go .btn{background:#fff!important;color:var(--ink)!important;box-shadow:none!important}
+.nt2-dark .nt-own{margin-top:40px;background:rgba(255,255,255,.08)}
+.nt2-dark .nt-own b{color:#fff}
+.nt2-dark .nt-own-price small{color:#9C9CA3}
+.nt2-dark .nt-own-price strong{color:var(--peri)}
+
+@media(max-width:1100px){
+  .nt2-hv{grid-template-columns:1fr;justify-items:center;gap:24px;padding:32px 24px}
+  .nt2-hv .nt2-list{width:100%}
+  .nt2-hv .nt-phone{width:260px}
+  .nt2-ways{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .nt2-re{grid-template-columns:1fr;gap:40px}
+  .nt2-dark{padding:56px 32px}
+}
+@media(max-width:640px){
+  .nt2-hv{margin-top:40px;padding:24px 16px;border-radius:24px}
+  .nt2-way{padding:24px}
+  .nt2-way h4{font-size:20px}
+  .nt2-checks li{font-size:16px}
+  .nt2-dark{padding:40px 20px;border-radius:28px}
+}
+
+/* 왜 자버인가요: 기획안 강조 부분만 굵게 */
+.nt-vs-b{font-weight:400}
+.nt-vs-b strong{font-weight:700}
+
+/* 발송 방식 카드 제목 아이콘: 기존 탭의 말풍선 아이콘 재사용 */
+.nt2-way h4{display:flex;align-items:center;gap:12px}
+.nt2-ic{display:grid;place-items:center;flex:none;width:36px;height:36px;background:url(assets/hr/way-bubble.svg) 0 0/100% 100% no-repeat;color:#fff}
+.nt2-ic svg{width:16px;height:16px;margin:-2px 0 0 2px}
+.nt2-ic .nt-ic-lines{width:13px;height:10px;margin:-2px 0 0 2px;background:linear-gradient(#fff,#fff) 0 0/100% 2px,linear-gradient(#fff,#fff) 0 50%/100% 2px,linear-gradient(#fff,#fff) 0 100%/60% 2px;background-repeat:no-repeat}
+
+/* 공지 템플릿: 알림톡이 세로로 길지 않게 빈 줄, 줄 간격, 여백을 줄임 */
+.nt2-dark .nt-tpls{gap:12px}
+.nt2-dark .nt-tpl{padding:12px;gap:8px}
+.nt2-dark .nt-tpl .nt-talk{font-size:12px;line-height:1.5}
+.nt2-dark .nt-tpl .nt-talk-hd{padding:6px 12px}
+.nt2-dark .nt-tpl .nt-talk-bd{padding:8px 12px 12px}
+.nt2-dark .nt-tpl .nt-talk-btn{margin:auto 8px 8px;padding:8px 0;font-size:12px}
+.nt2-dark .nt-tpl::after{display:none}
+
+/* 전용 템플릿 제작 비용: 라벨과 금액을 한 줄로 */
+.nt2-dark .nt-own-price{display:flex;align-items:baseline;gap:12px}
+.nt2-dark .nt-own-price small,.nt2-dark .nt-own-price strong{display:inline;margin:0}
+
+/* 알림톡 말풍선: 뿌리오처럼 부드럽게. kakao 딱지, 은은한 그림자, 이미지 속 글자와 왼쪽 정렬(이미지 폭의 4.75%) */
+.nt-talk{position:relative;overflow:visible;box-shadow:0 2px 10px rgba(31,42,53,.08)}
+.nt-talk-hd{border-radius:14px 14px 0 0;font-size:12px;line-height:20.8px;font-weight:500}
+.nt2-dark .nt-tpl .nt-talk-hd{font-size:11px;line-height:19.5px}
+.nt-talk-hd,.nt-talk-bd,.nt2-dark .nt-tpl .nt-talk-hd,.nt2-dark .nt-tpl .nt-talk-bd{padding-left:4.75%;padding-right:4.75%}
+.nt-talk:after{content:"kakao";position:absolute;top:-8px;right:-8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2B2B2B;color:#fff;font-size:8px;font-weight:500;letter-spacing:0;line-height:1}
+
+
+/* 공지 템플릿 카드 제목: 앞에 살짝 여백 */
+.nt2-dark .nt-tpl-h{padding-left:6px}
+
+/* 히어로 필터 아래 검정 안내 말풍선 (al-hint 모양 + 위쪽 꼬리) */
+.nt2-hint{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;box-shadow:0 8px 20px rgba(17,17,17,.18)}
+.nt2-hint:before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;background:var(--ink);border-radius:2px;transform:rotate(45deg)}
+
+/* 히어로 카톡: 말풍선을 자버문서 글자 시작점에 맞춰 실제 카톡처럼 (프로필 32px + 간격 8px) */
+.nt2-hv .nt-phone .nt-talk{margin-left:40px;width:auto}
+
+/* 히어로 목업 라운딩: 표 창과 폰의 겉 모서리를 24px로 맞춤 (폰은 흰 테두리 6px 포함) */
+.nt2-hv .win{border-radius:24px}
+.nt2-hv .nt-phone{border-radius:18px}
+
+/* 버튼 아래 여백이 말풍선 밖으로 새지 않게 (overflow:visible로 바꾼 뒤 margin이 겹쳐 빠지던 것) */
+.nt-talk{display:flow-root}
+/* 발송 방식 카드는 kakao 딱지 없이 */
+.nt2-way .nt-talk:after{display:none}
+/* 발송 방식 카드는 프로필 사진 없이 이름만 */
+.nt2-way .nt-room-hd>span{display:none}
+/* 히어로 필터 드롭다운: 선택된 두 옵션의 파란 배경이 붙어 보이지 않게 사이를 띄움 */
+.nt2-hv .nt-filter{gap:4px}
+
+/* 히어로 목업: 초안처럼 아래가 이어지는 듯 잘리게. 회색 판은 위만 둥글게, 표 창과 폰은 판 아래로 넘쳐 잘림 */
+.nt2-hv{padding-bottom:0;border-radius:var(--r-card) var(--r-card) 0 0;overflow:hidden;align-items:end}
+.nt2-hv .win{margin-bottom:-20px}
+.nt2-hv .nt-phone{align-self:end;margin-bottom:-20px}
+@media(max-width:1100px){.nt2-hv{padding-bottom:0}.nt2-hv .win{margin-bottom:0}}
+@media(max-width:640px){.nt2-hv{border-radius:24px 24px 0 0}}
+
+/* 목업을 판 위쪽에 붙여 올리고, 판 높이를 고정해 표와 폰이 아래로 이어지다 잘리게 (데스크톱) */
+@media(min-width:1101px){
+  .nt2-hv{align-items:start;height:440px}
+  .nt2-hv .win,.nt2-hv .nt-phone{margin-bottom:0;align-self:start}
+}
+
+/* 히어로 표: 초안처럼 글자와 줄 높이를 키워 5줄로 판을 채움 */
+.nt2-hv .app-tabs span{font-size:13px;padding:6px 12px}
+.nt2-hv .mtbl th,.nt2-hv .mtbl td{font-size:13.5px;padding:12px}
+.nt2-hv .nt-fopt{font-size:13px}
+.nt2-hv .nt-kk{width:15px;height:15px}
+@media(min-width:1101px){
+  .nt2-hv{height:424px}
+  .nt2-hv .nt2-list .app-main{padding-bottom:48px}
+}
+@media(min-width:1101px){
+  /* 표 창과 폰을 가운데로 조금씩 당겨 살짝 겹치게, 폰이 위 */
+  .nt2-hv .win{transform:translateX(32px)}
+  .nt2-hv .nt-phone{position:relative;z-index:2;transform:translateX(-32px)}
+  /* 폰은 아래 라운딩 없이 판 아래로 이어져 밑에서 올라온 느낌 */
+  .nt2-hv .nt-phone{height:424px;border-radius:18px 18px 0 0}
+  .nt2-hv .nt-phone .nt-talk{flex:none}
+}
+@media(min-width:1101px){.nt2-hv .nt-filter{right:32px}}
+/* 안내 말풍선 크게 */
+.nt2-hint{padding:10px 18px;font-size:14px}
+.nt2-hint:before{top:-6px;width:12px;height:12px;margin-left:-6px}
+
+/* 공지 확인 및 재알림: 초안처럼 회색 판 위에 발송 목록, 애니메이션 없이 미확인 필터 상태 고정 */
+.nt2-re-stage{padding:40px;border-radius:var(--r-card);background:var(--soft)}
+.nt2-re-list .win,.nt2-re-stage .win{border-radius:24px}
+.nt2-re-list .app-tabs span{font-size:13px;padding:6px 12px}
+.nt2-re-list .mtbl th,.nt2-re-list .mtbl td{font-size:13.5px;padding:12px}
+.nt2-re-list .nt-fopt{font-size:13px}
+.nt2-re-list .nt-filter{gap:4px;right:0}
+.nt2-re-list .app-main{padding:20px 20px 24px}
+@media(max-width:640px){.nt2-re-stage{padding:16px;border-radius:24px}}
+/* 재알림 안내 말풍선: 문구가 길어 드롭다운 오른쪽 끝에 맞춤, 꼬리는 드롭다운 가운데 */
+.nt2-re-list .nt2-hint{left:auto;right:0;transform:none}
+.nt2-re-list .nt2-hint:before{left:auto;right:88px;margin-left:0}
+/* 재알림 표 모바일: 히어로와 같이 발신 메시지, 연락처, 버튼 확인 열만 */
+@media(max-width:640px){
+  .nt2-re-list .mtbl tr>*{display:table-cell!important}
+  .nt2-re-list .mtbl tr>:nth-child(2),.nt2-re-list .mtbl tr>:nth-child(4){display:none!important}
+}
+.nt2-re-stage,.nt2-re-stage .win{min-width:0}

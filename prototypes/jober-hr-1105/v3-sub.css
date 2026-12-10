@@ -948,3 +948,6 @@ main:has(.ab-hero){overflow-x:clip}
 .ab-badge:has(.fellows-logo-img){padding:12px 18px!important}
 .ab-badge .fellows-logo-img{height:34px!important;width:auto!important}
 .ab-badge:has(.fellows-logo-img){padding:10px 16px!important}.ab-badge .fellows-logo-img{height:40px!important}
+/* 인사관리 카드 키워드: 줄이 넘어가도 구분선(|)이 윗줄 끝에 남고 아랫줄은 글자로 시작 */
+.hr .hr-card .hr-tags span+span:before{content:none}
+.hr .hr-card .hr-tags span:not(:last-child):after{content:"|";padding:0 10px;color:#C3CDEB;font-weight:400}

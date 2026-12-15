@@ -21,7 +21,7 @@ Palette          Main Token              Semantic Token
 ## 파일
 - `tokens.css` — 단일 진실 공급원. **반드시 먼저 로드.**
 - `components.css` — tokens.css에 의존. 그다음 로드.
-- `assets/icons.svg` — 아이콘 스프라이트 837개. **직접 수정 금지 (빌드 산출물).**
+- `assets/icons.svg` — 아이콘 스프라이트 842개. **직접 수정 금지 (빌드 산출물).**
 - `assets/icons.js` — 같은 스프라이트를 문서에 심어주는 스크립트. **화면에서는 이쪽을 쓴다.**
 - `icon/` — Figma export 원본. **스프라이트의 소스이므로 지우지 않는다.** 아이콘 추가/교체는 여기에 넣는다.
 - `build-icons.py` — `icon/` → `assets/icons.svg` 빌드. 아이콘 바꾸면 재실행.
@@ -48,7 +48,7 @@ Palette          Main Token              Semantic Token
 - **Brand:** `--color-hero-gradient` — 홈 히어로 배경 (sky blue → green)
   `--color-send-gradient` — 상단바 발송하기 버튼 (파랑 → 분홍, 실서비스 값 그대로)
   `--color-hero-mesh` — 하늘 → 라일락 두 색 그라데이션 (흰 데 없이 면 전체, jober-site 배경 색에서 가져옴). 흰 면 위 가상 요소에 깔고 blur 를 건다
-- **Accent Surface:** `--color-accent-{blue|cyan|purple|orange|lilac}-bg / -fg`
+- **Accent Surface:** `--color-accent-{blue|cyan|purple|orange|lilac}-bg / -fg` (+ `--color-accent-orange-bg-hover` — 누를 수 있는 주황 배지 호버, `--color-accent-purple-bg-hover` — 누를 수 있는 보라 면 호버)
   옅게 강조하는 면 (`-bg` 배경, `-fg` 그 위 아이콘·텍스트).
   blue·cyan·purple·orange 는 팔레트 1단계로 **아이콘 타일**용,
   lilac 은 2단계로 **넓은 안내 패널** 배경용 — 넓은 면은 한 단계 진해야 면으로 읽힌다
@@ -61,6 +61,7 @@ Palette          Main Token              Semantic Token
   어두운 바탕: `--color-surface-inverse` `--color-text-inverse / -inverse-secondary` `--color-border-inverse`
 - **Social Brand:** `--color-kakao` / `--color-on-kakao` — 카카오. `--color-kakao-chat-bg` 는 알림톡 미리보기용 대화방 바탕. 브랜드 가이드상 색 고정이라
   `currentColor` 나 테마 변경의 영향을 받지 않는다
+  `--color-google-ring` / `--color-naver` — 로그인 화면 구글·네이버 버튼 테두리(실서비스 값, 고정)
   `--color-jober` / `--color-on-jober` — 자버 알림톡 프로필(검정 바탕 + 흰 워드마크). 마찬가지로 고정
 - **Functional:** `--color-{info|success|warning|error}` + 각각 `-hover / -active / -outline / -bg / -border`
   (info는 `-bg / -border`만 — primary의 별칭)
@@ -152,9 +153,10 @@ Ant Design 아이콘 세트(Figma export) + 커스텀 아이콘. 스프라이트
 
 - **이름 규칙:** PascalCase 파일명 → kebab-case 심볼 id
   (`HomeOutlined.svg` → `home-outlined`, `HeartTwoTone.svg` → `heart-twotone`)
-- **테마별 개수:** outlined 443 · filled 231 · twotone 151 · 커스텀 12 (총 837)
-  커스텀: `ai-sparkle`(레일 AI, 24px) `divider` `form-document` `jober-wordmark` `kakao`
-  `kakao-talk-outlined`(레일 카톡, 24px) `linear-question` `paper-airplane-document`
+- **테마별 개수:** outlined 443 · filled 231 · twotone 151 · 커스텀 17 (총 842)
+  커스텀: `ai-sparkle`(레일 AI, 24px) `divider` `form-document` `google-color`(구글 로그인 G, 고정색) `jober-wordmark` `kakao` `kakao-bubble`(kakao 에서 노란 면을 뺀 말풍선만 — 카카오 로그인 버튼)
+  `kakao-talk-outlined`(레일 카톡, 24px) `linear-question` `naver-logo`(네이버 로그인 N, 고정색) `message-blank-filled`(message-filled 에서 점 세 개를 빼고 90%로 줄인 말풍선 — 꽉 찬 면이라 원래 크기면 다른 filled 보다 커 보여서. 홈 메시지 카드) `paper-airplane-document`
+  `pencil-outlined`(edit-outlined 에서 밑줄을 뺀 연필만 — 프로필 드롭다운 회사명 수정)
   `point-coin`(상단바 포인트, 그라데이션 고정색) `remove-duplicate` `sidebar-outlined`(사이드바 접기·펼치기) `tooltip`
   레일·상단바 아이콘은 실서비스와 같은 것을 쓴다 — 나머지 레일 아이콘은 Ant outlined 와 모양이 같다
 - **색:** 단색 아이콘은 `currentColor`라 부모 `color`를 따라간다. 아이콘에 색을 직접 칠하지 말고

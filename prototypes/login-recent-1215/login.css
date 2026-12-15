@@ -1,0 +1,106 @@
+/* 로그인 — 최근 로그인 수단 툴팁 (1215)
+   실서비스 jober.io/login 치수를 그대로 따른다 (prototypes/jober-login-1215 캡처 기준) */
+
+body { margin: 0; font-family: var(--font-base); color: var(--color-text); background: var(--color-surface-sub); }
+
+/* ── 시안 보드 ───────────────────────────── */
+.board { padding: 32px 32px 64px; }
+.board-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+.board-head h1 { margin: 0; }
+.board-frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+.frame-label { margin: 0 0 8px; }
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+.frame-pc     { width: 960px; height: 680px; }
+.frame-mobile { width: 390px; height: 760px; }
+
+/* ── 로그인 화면 ─────────────────────────── */
+.login { width: 388px; margin: 0 auto; padding-top: 64px; }
+.frame-mobile .login { width: auto; padding-left: 16px; padding-right: 16px; }
+
+.login-logo { display: block; width: 150px; height: 49px; margin: 0 auto 48px; color: var(--color-jober); }
+
+.login .input,
+.login .btn { border-radius: var(--r-sm); }
+.login .input { color: var(--color-text-sub); }
+.login-field { position: relative; margin-bottom: 24px; }
+.login-field .input-affix-end { color: var(--color-text-secondary); }
+
+.login-divider {
+  display: flex; align-items: center; gap: 24px;
+  margin: 32px 0 32px 8px;
+  font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--color-text-secondary);
+}
+.login-divider::before,
+.login-divider::after { content: ""; flex: 1; border-top: 1px solid var(--color-border-split); }
+
+.social { display: flex; justify-content: center; gap: 40px; }
+.social-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.social-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; padding: 0;
+  border: 1px solid transparent; border-radius: var(--r-full);
+  background: var(--color-surface); cursor: pointer;
+}
+.social-btn .icon { width: var(--icon-xl); height: var(--icon-xl); }
+.social-btn.is-kakao  { background: var(--color-kakao); }
+.social-btn.is-google { border-color: var(--color-google-ring); }
+.social-btn.is-naver  { border-color: var(--color-naver); }
+.social-btn.is-naver .icon { width: var(--icon-lg); height: var(--icon-lg); }
+.social-label { font-size: var(--fs-14); color: var(--color-text-secondary); }
+
+.frame-mobile .social { gap: 32px; }
+.frame-mobile .social-btn { width: 40px; height: 40px; }
+.frame-mobile .social-btn .icon { width: var(--icon-md); height: var(--icon-md); }
+
+.login-links { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+.login-links .btn { justify-content: space-between; font-size: var(--fs-14); color: var(--color-text-sub); }
+
+.chat-btn {
+  position: absolute; right: 32px; bottom: 28px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  width: 56px; height: 56px; border: 0; border-radius: var(--r-2xl);
+  background: var(--color-jober); color: var(--color-on-jober);
+  font-size: var(--fs-14); font-weight: var(--fw-bold); line-height: 1.2;
+}
+.frame-mobile .chat-btn { right: 16px; bottom: 16px; }
+
+/* ── 최근 로그인 말풍선 ─────────────────────
+   누를 대상(버튼·입력칸) 위에 떠서 아래를 가리킨다. 클릭을 막지 않는다 */
+.recent-tip {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 1;
+  transform: translateX(-50%);
+  display: inline-flex; align-items: center;
+  height: 24px; padding: 0 8px;
+  border-radius: var(--r-sm);
+  background: var(--color-primary); color: var(--color-on-primary);
+  font-size: var(--fs-12); font-weight: var(--fw-medium); white-space: nowrap;
+  pointer-events: none;
+  animation: tip-in var(--motion-slow) var(--ease-enter) both;
+}
+.recent-tip::after {
+  content: ""; position: absolute; top: 100%; left: 50%;
+  margin-left: -4px;
+  border: 4px solid transparent; border-top-color: var(--color-primary);
+}
+/* 소셜 버튼 위 — 꼬리가 버튼 중심을 가리킨다 */
+.social-btn-wrap { position: relative; display: inline-flex; }
+
+/* 입력칸 위 — 왼쪽 정렬, 꼬리는 입력칸 글자 시작점 */
+.login-field > .recent-tip { left: 0; transform: none; }
+.login-field > .recent-tip::after { left: 24px; }
+
+@keyframes tip-in {
+  from { opacity: 0; transform: translate(var(--tip-x, -50%), 4px); }
+  to   { opacity: 1; transform: translate(var(--tip-x, -50%), 0); }
+}
+.login-field > .recent-tip { --tip-x: 0; }
+
+/* 입력칸 안 배지 (이메일 B안) */
+.login-field .badge { pointer-events: none; }

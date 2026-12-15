@@ -183,6 +183,8 @@
   --palette-kakao-yellow: #FAE100;
   --palette-kakao-ink:    #371D1E;
   --palette-kakao-chat:   #B2C7DA;
+  --palette-google-ring:  #FFA72D;  /* 실서비스 로그인 화면 구글 버튼 테두리 */
+  --palette-naver-green:  #00C73C;
 
   /* Black — 알파 단계. 배경색이 비쳐야 하는 중립 요소에 사용 */
   --palette-black-2:   rgba(0, 0, 0, 0.02);
@@ -272,6 +274,8 @@
   --color-accent-purple-fg: var(--palette-purple-6);
   --color-accent-orange-bg: var(--palette-orange-1);
   --color-accent-orange-fg: var(--palette-orange-6);
+  --color-accent-orange-bg-hover: var(--palette-orange-2);   /* 주황 면을 누를 수 있을 때 호버 (홈 촉진·지급일 배지) */
+  --color-accent-purple-bg-hover: var(--palette-purple-2);   /* 보라 면을 누를 수 있을 때 호버 (모바일 상단바 충전) */
   /* lilac·gold 는 2단계 — 아이콘 타일이 아니라 넓은 안내 패널 배경용이라,
      1단계로는 흰 카드 위에서 면으로 읽히지 않는다 */
   --color-accent-lilac-bg:  var(--palette-geekblue-2);
@@ -306,6 +310,10 @@
   --color-on-kakao:     var(--palette-kakao-ink);
   --color-kakao-subtle: var(--palette-gold-1);  /* 흰 카드들 사이에서 카톡 카드만 띄울 때 */
   --color-kakao-chat-bg: var(--palette-kakao-chat); /* 카톡 대화방 바탕 — 알림톡 미리보기 폰 화면 */
+
+  /* Social Brand — 구글·네이버 로그인 버튼 테두리 (실서비스 값 그대로, 고정) */
+  --color-google-ring: var(--palette-google-ring);
+  --color-naver:       var(--palette-naver-green);
 
   /* Social Brand — 자버 프로필 (검정 바탕 + 흰 워드마크, 테마와 무관하게 고정) */
   --color-jober:    var(--palette-gray-13);

@@ -1,0 +1,240 @@
+/* 첨부파일 뷰어 — 받는 사람이 알림톡 '자세히 보기'로 여는 화면 */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font-base); color: var(--color-text); background: var(--color-page); letter-spacing: var(--ls-base); }
+button { font-family: inherit; }
+
+.fv { position: relative; display: flex; flex-direction: column; height: 100vh; background: var(--color-surface); }
+
+/* 왼쪽 아래 고정 자버 워드마크 — 반투명 흰 면 + 옅은 테두리 */
+.fv-brand {
+  position: absolute; left: 24px; bottom: 24px; z-index: 5;
+  display: flex; align-items: center; padding: 8px 12px; border-radius: var(--r-md);
+  background: var(--color-surface-veil); border: 1px solid var(--color-border);
+  backdrop-filter: blur(8px); color: var(--color-text-secondary);
+}
+.fv-brand-logo { height: var(--icon-sm); aspect-ratio: 764 / 250; }
+
+/* ---------- 머리 ---------- */
+.fv-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 24px; border-bottom: 1px solid var(--color-border-split);
+}
+.fv-head-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fv-title { font-size: var(--fs-20); font-weight: var(--fw-bold); }
+.fv-meta { font-size: var(--fs-14); color: var(--color-text-secondary); }
+
+.fv-body { flex: 1; display: flex; min-height: 0; }
+
+/* ---------- 파일 목록 ---------- */
+.fv-list {
+  width: 320px; flex-shrink: 0; overflow-y: auto;
+  padding: 12px; border-right: 1px solid var(--color-border-split);
+  display: flex; flex-direction: column;
+}
+.fv-list-items { display: flex; flex-direction: column; gap: 4px; }
+.fv-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 8px 8px 8px 12px; border: 0; border-radius: var(--r-lg);
+  background: transparent; text-align: left; cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+.fv-item:hover { background: var(--color-bg-light); }
+.fv-item.is-selected { background: var(--color-primary-bg); }
+.fv-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fv-item-name { font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-item-meta { font-size: var(--fs-12); color: var(--color-text-secondary); }
+
+/* 파일 종류 타일 */
+.ftile {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--r-lg);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-bg-base); color: var(--color-text-secondary);
+}
+.ftile .icon { width: var(--icon-lg); height: var(--icon-lg); }
+.ftile.is-pdf   { background: var(--color-error-bg);   color: var(--color-error); }
+.ftile.is-excel { background: var(--color-success-bg); color: var(--color-success); }
+.ftile.is-word  { background: var(--color-accent-blue-bg); color: var(--color-primary); }
+.ftile.is-image { background: var(--color-accent-purple-bg); color: var(--color-feature-tpl); }
+.ftile.is-ppt   { background: var(--color-accent-orange-bg); color: var(--color-warning); }
+.ftile.is-hwp   { background: var(--color-accent-cyan-bg); color: var(--color-feature-doc); }
+
+/* ---------- 뷰어 ---------- */
+.fv-viewer { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--color-surface); }
+.fv-bar {
+  display: flex; align-items: center; gap: 12px;
+  height: 56px; padding: 0 16px 0 24px; background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-split);
+}
+.fv-back { display: none; }
+.fv-bar-name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.fv-bar-name strong { font-size: var(--fs-16); font-weight: var(--fw-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-bar-name span { flex-shrink: 0; font-size: var(--fs-12); color: var(--color-text-secondary); }
+.fv-zoom { display: flex; align-items: center; gap: 4px; font-size: var(--fs-12); color: var(--color-text-sub); }
+.fv-zoom span { min-width: 40px; text-align: center; }
+.fv-zoom.is-off { visibility: hidden; }
+
+.fv-stage { position: relative; flex: 1; min-height: 0; background: var(--color-bg-base); }
+.fv-track {
+  height: 100%; display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.fv-track::-webkit-scrollbar { display: none; }
+.fv-slide {
+  flex: 0 0 100%; height: 100%; overflow: auto; scroll-snap-align: start; scroll-snap-stop: always;
+  padding: 32px 80px 96px; display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+.fv-zoomable { flex-shrink: 0; zoom: var(--z, 1); display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; }
+
+/* 옆으로 넘기기 */
+.fv-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border: 0; border-radius: var(--r-full);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-2); cursor: pointer;
+}
+.fv-nav.is-prev { left: 16px; }
+.fv-nav.is-next { right: 16px; }
+.fv-nav:disabled { opacity: 0; pointer-events: none; }
+
+.fv-pager {
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 4px;
+  border-radius: var(--r-full); background: var(--color-surface-inverse); color: var(--color-text-inverse);
+  font-size: var(--fs-12); font-weight: var(--fw-medium);
+}
+.fv-pager span { padding: 0 4px; }
+.fv-pager-btn {
+  width: 24px; height: 24px; border: 0; border-radius: var(--r-full); display: none;
+  align-items: center; justify-content: center; background: transparent; color: inherit; cursor: pointer;
+}
+.fv-pager-btn:disabled { color: var(--color-text-inverse-secondary); }
+
+/* ---------- 미리보기: 문서 쪽 (PDF · 워드 · 한글 · 텍스트) ---------- */
+.page {
+  width: 720px; max-width: 100%; padding: 64px 72px;
+  background: var(--color-surface); box-shadow: var(--shadow-1);
+  font-size: var(--fs-14); line-height: var(--lh-base); color: var(--color-text);
+}
+.page h1 { margin: 0 0 24px; font-size: var(--fs-24); letter-spacing: var(--ls-tight); text-align: center; }
+.page h2 { margin: 24px 0 8px; font-size: var(--fs-16); }
+.page p { margin: 0 0 12px; color: var(--color-text-sub); }
+.page ul { margin: 0 0 12px; padding-left: 20px; color: var(--color-text-sub); }
+.page-no { width: 720px; max-width: 100%; margin-top: -16px; text-align: center; font-size: var(--fs-12); color: var(--color-text-secondary); }
+
+.ptable { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: var(--fs-14); }
+.ptable th, .ptable td { padding: 8px 12px; border: 1px solid var(--color-border); text-align: left; }
+.ptable th { background: var(--color-surface-sub); font-weight: var(--fw-medium); color: var(--color-text-sub); width: 30%; }
+.ptable td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ptable tr.total td, .ptable tr.total th { font-weight: var(--fw-bold); color: var(--color-text); background: var(--color-primary-bg); }
+
+.page.is-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; padding: 32px 40px; }
+
+/* 한글 — 실제 변환이 될지 모르니 문서 쪽 모양만 */
+.page.is-hwp h1 { letter-spacing: var(--ls-tighter); }
+.sign { display: flex; justify-content: space-between; margin-top: 40px; color: var(--color-text-sub); }
+
+/* ---------- 미리보기: 엑셀 ---------- */
+.xls-wrap {
+  width: 100%; max-width: 960px; background: var(--color-surface); box-shadow: var(--shadow-1);
+  display: flex; flex-direction: column;
+}
+.xls-scroll { flex-shrink: 0; overflow: auto; overscroll-behavior-x: contain; }
+.xls { border-collapse: collapse; font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.xls th, .xls td { height: 28px; padding: 0 8px; border: 1px solid var(--color-border-split); white-space: nowrap; }
+.xls thead th, .xls tbody th { background: var(--color-bg-base); color: var(--color-text-secondary); font-weight: var(--fw-regular); text-align: center; }
+.xls tbody th { width: 40px; }
+.xls td { min-width: 96px; }
+.xls td.num { text-align: right; }
+.xls tr.hd td { font-weight: var(--fw-bold); background: var(--color-success-bg); }
+.xls-tabs { display: flex; gap: 4px; padding: 4px 8px; border-top: 1px solid var(--color-border-split); background: var(--color-surface-sub); }
+.xls-tab {
+  height: var(--control-h-sm); padding: 0 var(--control-px); border: 0; border-radius: var(--r-sm);
+  background: transparent; font-size: var(--fs-12); color: var(--color-text-sub); cursor: pointer;
+}
+.xls-tab.is-selected { background: var(--color-surface); color: var(--color-success); font-weight: var(--fw-bold); box-shadow: var(--shadow-1); }
+
+/* ---------- 미리보기: 이미지 ---------- */
+.img {
+  width: 480px; max-width: 100%; aspect-ratio: 4 / 5; box-shadow: var(--shadow-2);
+  background: var(--color-hero-gradient); border-radius: var(--r-xs);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 40px;
+}
+.img-kicker { font-size: var(--fs-14); font-weight: var(--fw-bold); color: var(--color-text-sub); }
+.img-title { font-size: var(--fs-38); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: var(--ls-tighter); }
+.img-sub { font-size: var(--fs-16); color: var(--color-text-sub); }
+
+/* ---------- 미리보기: PPT ---------- */
+.slide {
+  width: 800px; max-width: 100%; aspect-ratio: 16 / 9; padding: 48px 56px;
+  background: var(--color-surface); box-shadow: var(--shadow-1);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.slide.is-cover { justify-content: center; background: var(--color-primary); color: var(--color-on-primary); }
+.slide.is-cover h3 { font-size: var(--fs-38); }
+.slide h3 { margin: 0; font-size: var(--fs-24); letter-spacing: var(--ls-tight); }
+.slide p { margin: 0; font-size: var(--fs-16); opacity: .8; }
+.slide-cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.slide-card { border-radius: var(--r-lg); background: var(--color-accent-orange-bg); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.slide-card strong { font-size: var(--fs-16); }
+.slide-card span { font-size: var(--fs-14); color: var(--color-text-sub); }
+.slide ul { margin: 0; padding-left: 20px; font-size: var(--fs-16); line-height: 2; color: var(--color-text-sub); }
+
+/* ==========================================================
+   모바일 — 목록이 첫 화면, 파일을 누르면 뷰어가 전체 화면으로
+   ========================================================== */
+.fv.is-mobile { position: relative; }
+.fv.is-mobile .fv-head { flex-direction: column; align-items: stretch; padding: 24px 20px 16px; }
+.fv.is-mobile .fv-all { width: 100%; }
+.fv.is-mobile .fv-body { position: relative; }
+.fv.is-mobile .fv-list { width: 100%; border-right: 0; padding: 8px; }
+.fv.is-mobile .fv-item.is-selected { background: transparent; }
+.fv.is-mobile .fv-viewer { position: absolute; inset: 0; display: none; }
+.fv.is-mobile.is-viewing .fv-head { display: none; }
+.fv.is-mobile.is-viewing .fv-viewer { display: flex; }
+.fv.is-mobile .fv-back { display: inline-flex; }
+.fv.is-mobile .fv-bar { padding: 0 8px; gap: 4px; }
+.fv.is-mobile .fv-bar-name { flex-direction: column; gap: 0; }
+.fv.is-mobile .fv-bar-name strong { font-size: var(--fs-14); max-width: 100%; }
+.fv.is-mobile .fv-zoom { display: none; }        /* 모바일은 두 손가락으로 확대 */
+.fv.is-mobile .fv-dl span { display: none; }
+.fv.is-mobile .fv-dl { width: var(--control-h); padding: 0; }
+.fv.is-mobile .fv-slide { padding: 16px 12px 80px; gap: 12px; }
+.fv.is-mobile .fv-nav { display: none; }
+.fv.is-mobile .fv-pager-btn { display: inline-flex; }
+.fv.is-mobile .page { padding: 32px 20px; font-size: var(--fs-12); }
+.fv.is-mobile .page h1 { font-size: var(--fs-20); }
+.fv.is-mobile .page-no { margin-top: -8px; }
+.fv.is-mobile .ptable { font-size: var(--fs-12); }
+.fv.is-mobile .ptable th, .fv.is-mobile .ptable td { padding: 4px 8px; }
+.fv.is-mobile .img { padding: 24px; }
+.fv.is-mobile .img-title { font-size: var(--fs-30); }
+.fv.is-mobile .slide { padding: 16px 20px; gap: 8px; }
+.fv.is-mobile .slide h3 { font-size: var(--fs-16); }
+.fv.is-mobile .slide.is-cover h3 { font-size: var(--fs-20); }
+.fv.is-mobile .slide p, .fv.is-mobile .slide ul { font-size: var(--fs-11); line-height: var(--lh-base); }
+.fv.is-mobile .slide-cols { gap: 8px; }
+.fv.is-mobile .slide-card { padding: 8px; }
+.fv.is-mobile .slide-card strong { font-size: var(--fs-12); }
+.fv.is-mobile .slide-card span { font-size: var(--fs-11); }
+
+/* 넓은 화면에서 모바일을 볼 때만 폰 크기 틀 */
+@media (min-width: 768px) {
+  body.is-mobile-frame { padding: 24px 0 96px; }
+  body.is-mobile-frame .fv { max-width: 375px; margin: 0 auto; height: 812px; border-radius: var(--r-3xl); overflow: hidden; box-shadow: var(--shadow-3); }
+}
+
+/* 파일 1개 — 목록·넘기기 없이 바로 뷰어 */
+.fv.is-one .fv-list, .fv.is-one .fv-nav, .fv.is-one .fv-pager, .fv.is-one .fv-back, .fv.is-one .fv-head { display: none; }
+.fv.is-one.is-mobile .fv-viewer { display: flex; }
+
+/* ---------- 시안 상태 ---------- */
+.scn {
+  position: fixed; right: 24px; bottom: 24px; z-index: 10;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px 8px 16px; border-radius: var(--r-xl);
+  background: var(--color-surface-inverse); box-shadow: var(--shadow-4);
+}
+.scn-label { font-size: var(--fs-12); color: var(--color-text-inverse-secondary); }
+.scn .segmented-item { height: var(--control-h-sm); padding: 0 var(--control-px); font-size: var(--fs-12); }
+.scn-item { border-radius: var(--r-full); background: var(--color-surface); }

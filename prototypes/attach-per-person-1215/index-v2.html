@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>카톡 보내기 — 파일 첨부 · 받는 사람별 파일 (시안)</title>
+<link rel="stylesheet" href="../../tokens.css?v=1215a">
+<link rel="stylesheet" href="../../components.css?v=1215a">
+<link rel="stylesheet" href="attach.css?v=1215v2b">
+</head>
+<body>
+<script src="../../assets/icons.js?v=1215a"></script>
+
+<!-- 상단 — 실서비스 작성 화면 그대로 -->
+<header class="w-top">
+  <div class="type-tabs">
+    <button class="type-tab"><span class="type-dot is-msg"></span>메시지</button>
+    <button class="type-tab" data-mode="link"><span class="type-dot is-link"></span>메시지+링크</button>
+    <button class="type-tab"><span class="type-dot is-doc"></span>메시지+전자문서</button>
+    <button class="type-tab is-selected" data-mode="file"><img class="type-ic" src="icon-file.png" alt="">메시지+첨부파일</button>
+  </div>
+  <div class="w-top-actions">
+    <button class="icon-btn icon-btn-border"><svg class="icon"><use href="#more-outlined"></use></svg></button>
+    <button class="btn btn-md btn-default">작성취소</button>
+    <button class="btn btn-md btn-default">테스트 발송</button>
+    <button class="btn btn-md btn-primary" id="nextBtn">다음 단계</button>
+  </div>
+</header>
+
+<div class="w-body">
+  <!-- 왼쪽: 설정 아코디언 -->
+  <section class="w-left">
+    <div class="acc">
+      <div class="acc-head is-static">
+        <span class="acc-title">발송 수단</span>
+        <span class="channel-pill"><svg class="icon"><use href="#kakao"></use></svg>카카오톡<svg class="icon icon-sm"><use href="#down-outlined"></use></svg></span>
+      </div>
+    </div>
+
+    <div class="acc" id="recvAcc">
+      <button class="acc-head" id="recvHead">
+        <span class="acc-title">받는 사람 <span class="acc-count" id="recvCount">(12명)</span></span>
+        <span class="acc-state js-recv-state">완료<svg class="icon icon-xs"><use href="#caret-right-filled"></use></svg></span>
+      </button>
+
+      <!-- 받는 사람 추가 후 펼친 모습 — 실서비스 '2명 ✕' 상자 + 첨부파일명 배지 -->
+      <div class="acc-body" id="recvFilled" hidden>
+        <div class="recv-chip">
+          <span id="recvChipCount">12명</span>
+          <span class="badge badge-sm badge-pill badge-weak-neutral js-file-only" id="recvColBadge">첨부파일명 포함</span>
+          <button class="icon-btn icon-btn-sm" id="recvClear" aria-label="받는 사람 지우기"><svg class="icon"><use href="#close-outlined"></use></svg></button>
+        </div>
+      </div>
+
+      <!-- 받는 사람 추가 전 — 실서비스 '엑셀로 추가하기' 그대로 + 파일 연결 안내 한 줄 -->
+      <div class="acc-body" id="recvEmpty" hidden>
+        <div class="sub-tabs">
+          <button class="sub-tab">한 명씩 추가하기</button>
+          <button class="sub-tab is-selected">엑셀로 추가하기</button>
+        </div>
+        <div class="recv-btns">
+          <button class="recv-btn" id="recvPaste"><svg class="icon"><use href="#usergroup-add-outlined"></use></svg>한 번에 붙여넣기</button>
+          <button class="recv-btn" id="recvExcel"><svg class="icon"><use href="#file-excel-outlined"></use></svg>엑셀 파일 업로드</button>
+        </div>
+        <div class="recv-guide js-file-only">
+          <span>엑셀에 첨부파일명 열을 넣어 올리면 파일이 자동으로 연결됩니다.</span>
+          <button class="icon-btn icon-btn-sm" id="guideBtn" aria-label="파일 연결 방법"><svg class="icon"><use href="#info-circle-outlined"></use></svg></button>
+        </div>
+        <div class="recv-load"><button class="btn btn-sm btn-link">등록된 연락처 불러오기</button></div>
+      </div>
+
+    </div>
+
+    <div class="acc">
+      <button class="acc-head">
+        <span class="acc-title">알림톡 메시지 입력</span>
+        <span class="acc-state is-done">완료<svg class="icon icon-xs"><use href="#caret-right-filled"></use></svg></span>
+      </button>
+    </div>
+
+    <!-- 메시지+링크 — 실서비스 그대로 -->
+    <div class="acc is-open" id="modeLink" hidden>
+      <div class="acc-head is-static">
+        <span class="acc-title">링크 설정</span>
+        <span class="acc-state js-state">미완료<svg class="icon icon-xs"><use href="#caret-down-filled"></use></svg></span>
+      </div>
+      <div class="acc-body">
+        <span class="input-affix has-start">
+          <span class="input-affix-start url-prefix">https://</span>
+          <input class="input url-input" placeholder="링크를 입력해주세요.">
+        </span>
+      </div>
+    </div>
+
+    <!-- 메시지+첨부파일 -->
+    <div class="acc is-open" id="modeFile">
+      <div class="acc-head is-static">
+        <span class="acc-title">파일 첨부</span>
+        <span class="acc-state js-state">미완료<svg class="icon icon-xs"><use href="#caret-down-filled"></use></svg></span>
+      </div>
+      <div class="acc-body">
+          <div class="file-kind">
+            <label class="file-kind-item"><input type="radio" class="radio" name="kind" value="same" checked>모두 같은 파일</label>
+            <label class="file-kind-item"><input type="radio" class="radio" name="kind" value="each">받는 사람마다 다른 파일</label>
+          </div>
+
+          <!-- 모두 같은 파일 -->
+          <div id="kindSame">
+            <div id="sameList" class="file-list"></div>
+            <!-- 이메일처럼: 클릭해서 고르거나 끌어다 놓기, 여러 개 -->
+            <button class="drop-sm" id="sameAdd">
+              <svg class="icon"><use href="#paper-clip-outlined"></use></svg>클릭하거나 파일을 끌어서 업로드하세요.
+            </button>
+            <input type="file" id="sameInput" multiple hidden>
+          </div>
+
+          <!-- 받는 사람마다 다른 파일 -->
+          <div id="kindEach" hidden>
+            <div id="eachEmpty">
+              <button class="drop-sm" id="eachOpen">
+                <svg class="icon"><use href="#cloud-upload-outlined"></use></svg>파일 한 번에 올리기
+              </button>
+            </div>
+            <div id="eachDone" class="each-done" hidden>
+              <div class="each-done-row">
+                <svg class="icon icon-lg"><use href="#check-circle-filled"></use></svg>
+                <div class="each-done-text">
+                  <strong id="eachDoneTitle">12명 모두 파일 연결</strong>
+                  <span id="eachDoneSub">급여명세서_2026-12.zip</span>
+                </div>
+                <button class="btn btn-sm btn-default" id="eachEdit">확인·수정</button>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오른쪽: 알림톡 미리보기 -->
+  <section class="w-right">
+    <div class="tpl-bar">
+      <span class="tpl-bar-label">템플릿명</span>
+      <span class="tpl-bar-name">급여명세서 발급 안내</span>
+      <svg class="icon icon-sm"><use href="#search-outlined"></use></svg>
+    </div>
+    <div class="phone">
+      <div class="phone-top">
+        <svg class="icon"><use href="#left-outlined"></use></svg>
+        <span>자버</span>
+        <span class="phone-top-icons"><svg class="icon"><use href="#search-outlined"></use></svg><svg class="icon"><use href="#menu-outlined"></use></svg></span>
+      </div>
+      <div class="phone-note"><svg class="icon icon-sm"><use href="#info-circle-outlined"></use></svg>연동한 카카오 채널의 프로필로 실제 발송됩니다.</div>
+      <div class="chat">
+        <span class="chat-avatar"></span>
+        <div>
+          <div class="chat-name">자버</div>
+          <div class="bubble">
+            <div class="bubble-head">알림톡 도착</div>
+            <div class="bubble-body">
+              <strong class="bubble-title">급여명세서 발급 안내</strong>
+              <p><span class="var-chip">#수신자명</span> 님, 2026년 12월 급여명세서가 발급되었습니다.</p>
+              <p>아래 버튼을 눌러 확인해 주세요.</p>
+              <div class="bubble-btn">자세히 보기</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 2. 받는 사람별 파일 연결 (큰 창) -->
+<div class="dialog-overlay" id="matchOverlay">
+  <div class="match" role="dialog" aria-labelledby="matchTitle">
+    <div class="match-head">
+      <h2 id="matchTitle" class="match-title">받는 사람별 파일 연결</h2>
+      <button class="icon-btn" data-close="match"><svg class="icon"><use href="#close-outlined"></use></svg></button>
+    </div>
+
+    <div class="match-body">
+      <!-- 올리기 전 -->
+      <div id="mUpload" class="m-upload">
+        <div class="drop-lg">
+          <svg class="icon drop-lg-icon"><use href="#cloud-upload-outlined"></use></svg>
+          <strong class="drop-lg-title">파일을 한 번에 올려 주세요</strong>
+          <span class="drop-lg-sub">여러 파일을 고르거나 ZIP 파일 하나로 올릴 수 있습니다.</span>
+          <button class="btn btn-md btn-primary" id="mPick">파일 선택</button>
+        </div>
+      </div>
+
+      <!-- 올린 뒤 -->
+      <div id="mResult" hidden>
+        <div class="m-bar">
+          <div class="m-upfile">
+            <svg class="icon"><use href="#file-zip-outlined"></use></svg>
+            <span>급여명세서_2026-12.zip</span>
+            <span class="m-upfile-count" id="mFileCount">파일 12개</span>
+            <button class="btn btn-sm btn-link" id="mRepick">다시 올리기</button>
+          </div>
+          <div class="m-rule">
+            <span>매칭 기준</span>
+            <strong id="mRuleText">엑셀의 첨부파일명 열</strong>
+            <button class="btn btn-sm btn-default" id="mRuleEdit">변경</button>
+          </div>
+        </div>
+
+        <div class="m-stats">
+          <div class="m-stat"><span>받는 사람</span><strong id="sAll">12</strong></div>
+          <div class="m-stat"><span>연결됨</span><strong id="sOk" class="is-ok">11</strong></div>
+          <div class="m-stat"><span>확인 필요</span><strong id="sNeed" class="is-need">1</strong></div>
+        </div>
+
+        <div class="m-filter segmented">
+          <button class="segmented-item is-selected" data-filter="all">전체</button>
+          <button class="segmented-item" data-filter="need">확인 필요 <span id="fNeed">1</span></button>
+        </div>
+
+        <div class="m-table">
+          <div class="m-tr m-th">
+            <span>받는 사람</span><span>연결된 파일</span><span>상태</span>
+          </div>
+          <div id="mRows"></div>
+        </div>
+
+        <div class="m-orphan" id="mOrphan" hidden>
+          <div class="m-orphan-title">받는 사람이 없는 파일 <span id="mOrphanCount">1</span>개</div>
+          <div id="mOrphanList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="match-foot">
+      <button class="btn btn-lg btn-default" data-close="match">취소</button>
+      <button class="btn btn-lg btn-primary" id="mDone" disabled>완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- 매칭 기준 변경 — 바꾸면 처음부터 다시 맞춘다 -->
+<div class="dialog-overlay" id="ruleOverlay">
+  <div class="dialog rule-dialog" role="dialog" aria-labelledby="ruleDlgTitle">
+    <h2 class="dialog-title" id="ruleDlgTitle">매칭 기준 변경</h2>
+    <p class="dialog-desc" id="ruleDlgDesc">바꾸면 올린 파일을 처음부터 다시 맞춥니다.</p>
+    <div class="rule-list">
+      <label class="rule-opt" data-rule-opt="col">
+        <input type="radio" class="radio" name="rule2" value="col">
+        <span class="rule-opt-text"><strong>엑셀의 첨부파일명 열</strong><code>엑셀에 적은 파일명 그대로</code></span>
+      </label>
+      <label class="rule-opt">
+        <input type="radio" class="radio" name="rule2" value="phone">
+        <span class="rule-opt-text"><strong>휴대전화 번호</strong><code>급여명세서_01012345678.pdf</code></span>
+      </label>
+      <label class="rule-opt">
+        <input type="radio" class="radio" name="rule2" value="name">
+        <span class="rule-opt-text"><strong>이름</strong><code>급여명세서_김민수.pdf</code></span>
+      </label>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-md btn-default" id="ruleCancel">취소</button>
+      <button class="btn btn-md btn-primary" id="ruleApply" disabled>변경하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 파일 고르기 메뉴 (행의 '파일 연결'·'변경') -->
+<div class="menu pick-menu" id="pickMenu" hidden></div>
+
+<!-- 3. 메시지 보내기 확인 — 실서비스 창에 '첨부파일' 줄만 추가 -->
+<div class="dialog-overlay" id="sendOverlay">
+  <div class="send" role="dialog">
+    <div class="send-head">
+      <span>메시지 보내기</span>
+      <button class="icon-btn icon-btn-sm" data-close="send"><svg class="icon"><use href="#close-outlined"></use></svg></button>
+    </div>
+    <div class="send-body">
+      <div class="send-sum">
+        <div class="send-row"><span>받는사람</span><span>김민수 외 11명</span></div>
+        <div class="send-row"><span>첨부파일</span><span id="sendFile">받는 사람마다 다른 파일 12개</span></div>
+        <div class="send-split"></div>
+        <div class="send-row"><span>발송 채널</span><span class="send-ch"><span class="send-ch-av">자</span>자버</span></div>
+      </div>
+      <div class="send-opt"><span><svg class="icon"><use href="#clock-circle-outlined"></use></svg>보내기 예약</span><input type="checkbox" class="toggle"></div>
+      <div class="send-opt"><span><svg class="icon"><use href="#setting-outlined"></use></svg>추가 설정</span><svg class="icon"><use href="#down-outlined"></use></svg></div>
+    </div>
+    <div class="send-foot">
+      <button class="send-btn" data-close="send">임시 저장</button>
+      <button class="send-btn is-primary" data-close="send">바로 보내기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 연락처 추가하기 — 실서비스 창 그대로. 메시지+첨부파일일 때만 세 군데(★)가 달라진다 -->
+<div class="dialog-overlay" id="contactOverlay">
+  <div class="cm" role="dialog" aria-labelledby="cmTitle">
+    <div class="cm-head">
+      <h2 class="cm-title" id="cmTitle">연락처 추가하기</h2>
+      <button class="icon-btn" data-cm-cancel><svg class="icon"><use href="#close-outlined"></use></svg></button>
+    </div>
+    <div class="cm-tabs">
+      <button class="cm-tab" data-cm-tab="simple"><svg class="icon"><use href="#form-document"></use></svg>간단히 추가하기</button>
+      <button class="cm-tab"><svg class="icon"><use href="#form-document"></use></svg>중복없이 등록하기</button>
+      <button class="cm-tab is-selected" data-cm-tab="excel"><svg class="icon"><use href="#file-excel-outlined"></use></svg>엑셀 파일 업로드</button>
+    </div>
+
+    <!-- 간단히 추가하기 — 메시지+첨부파일일 때만 첨부파일명 열(★4) -->
+    <div class="cm-body" id="cmSimple" hidden>
+      <div class="cm-simple">
+        <h3 class="cm-h">이름과 연락처를 입력해주세요.</h3>
+        <div class="cm-hint"><svg class="icon"><use href="#file-excel-outlined"></use></svg>Excel에서 복사(Ctrl+C)한 내용을 붙여넣기(Ctrl+V)도 가능해요.</div>
+        <div class="cm-grid-wrap">
+          <table class="cm-grid">
+            <thead><tr><th></th><th></th><th><b>*</b>이름</th><th>휴대전화</th><th><span class="cm-th">태그<svg class="icon"><use href="#plus-circle-outlined"></use></svg></span></th><th class="js-file-only"><span class="cm-th">첨부파일명 (선택)<span title="이번 발송에만 쓰고 연락처에는 저장하지 않습니다."><svg class="icon"><use href="#question-circle-outlined"></use></svg></span></span></th></tr></thead>
+            <tbody><tr><td>1</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>2</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>3</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>4</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>5</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>6</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>7</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>8</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>9</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>10</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>11</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr><tr><td>12</td><td><svg class="icon"><use href="#minus-circle-outlined"></use></svg></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="js-file-only" contenteditable></td></tr></tbody>
+          </table>
+        </div>
+        <button class="btn btn-sm btn-default cm-addrow"><svg class="icon"><use href="#plus-outlined"></use></svg>행 추가하기</button>
+      </div>
+    </div>
+
+    <!-- 1단계: 파일 올리기 -->
+    <div class="cm-body" id="cmStep1">
+      <div class="cm-inner">
+        <h3 class="cm-h">가지고 있는연락처 엑셀 파일을 업로드하세요.</h3>
+        <ul class="cm-notice">
+          <li>시트가 여러개인 경우 첫 번째 시트만 업로드됩니다.</li>
+          <li class="is-red">이름은 알림톡 발송 시 수신자에게 노출되니 신중하게 입력해주세요.</li>
+          <!-- ★1 -->
+          <li class="js-file-only">첨부파일명 열에 파일명을 적으면 파일 첨부 단계에서 자동으로 연결됩니다.</li>
+        </ul>
+        <button class="cm-drop" id="cmDrop">
+          <svg class="icon cm-drop-icon"><use href="#inbox-outlined"></use></svg>
+          클릭하거나 파일을 끌어서 업로드하세요.
+        </button>
+        <div id="cmFile" hidden>
+          <div class="cm-file"><svg class="icon"><use href="#paper-clip-outlined"></use></svg>급여_명단_12월.xlsx</div>
+          <div class="cm-ok"><svg class="icon"><use href="#check-circle-outlined"></use></svg>업로드가 가능합니다.</div>
+        </div>
+
+        <div class="cm-tpl">
+          <div class="cm-tpl-title">엑셀 양식이 없다면?</div>
+          <div class="cm-tpl-cards">
+            <button class="cm-tpl-card">
+              <svg class="icon"><use href="#file-excel-outlined"></use></svg>
+              <strong>기본 양식 다운로드</strong>
+              <!-- ★2 -->
+              <span class="js-file-off">이름, 연락처, 태그만 입력하여 빠르게 업로드합니다.</span>
+              <span class="js-file-only">이름, 연락처, 태그, 첨부파일명을 입력하여 빠르게 업로드합니다.</span>
+            </button>
+            <button class="cm-tpl-card">
+              <svg class="icon"><use href="#file-excel-outlined"></use></svg>
+              <strong>HR 양식 다운로드</strong>
+              <span>닉네임, 소속, 직무 등 모든 항목을 입력할 수 있습니다.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2단계: 추가 설정 -->
+    <div class="cm-body" id="cmStep2" hidden>
+      <div class="cm-inner">
+        <h3 class="cm-h">추가 설정(선택)</h3>
+        <!-- ★3 -->
+        <div class="alert alert-info cm-filecol js-file-only">
+          <svg class="icon alert-icon"><use href="#paper-clip-outlined"></use></svg>
+          <div>
+            <strong>첨부파일명 열 확인 · 12명 중 11명 입력</strong>
+            <p>이번 발송에만 쓰고 연락처에는 저장하지 않습니다.</p>
+          </div>
+        </div>
+        <label class="cm-field">
+          <span>임시 이름 선택</span>
+          <select class="select select-lg"><option>고객</option></select>
+          <em>이름을 확인할 수 없는 연락처에 임시 이름을 일괄 등록합니다.</em>
+        </label>
+        <label class="cm-field">
+          <span>중복 방지 기준 선택 <svg class="icon icon-sm"><use href="#question-circle-outlined"></use></svg></span>
+          <select class="select select-lg">
+            <option>연락처(전화번호)</option><option>이메일</option><option>자버 고유번호</option>
+            <option>회사 고유번호</option><option>이름+연락처(전화번호)</option><option>이름+이메일</option>
+          </select>
+        </label>
+        <label class="cm-field">
+          <span>연락처 템플릿 선택</span>
+          <select class="select select-lg"><option>기본</option><option>임직원</option></select>
+        </label>
+        <label class="cm-field">
+          <span>태그 추가</span>
+          <input class="input input-lg">
+          <small>Excel 업로드 완료 시 기본 태그가 일괄 부여됩니다.</small>
+        </label>
+      </div>
+    </div>
+
+    <div class="cm-foot">
+      <button class="cm-btn" id="cmLeft">취소</button>
+      <button class="cm-btn is-primary" id="cmRight" disabled>다음</button>
+    </div>
+  </div>
+</div>
+
+<!-- ⓘ 파일 연결 방법 -->
+<div class="guide-pop" id="guidePop" hidden>
+  <div class="guide-pop-title">파일 연결 방법</div>
+  <div class="guide-group">
+    <div class="guide-step"><b>1</b>받는 사람을 추가할 때</div>
+    <div class="guide-row">
+      <strong>엑셀의 첨부파일명 열</strong>
+      <span>받는 사람 엑셀에 첨부파일명 열을 넣고 사람마다 파일명을 적습니다.</span>
+      <table class="guide-sheet">
+        <tr><th>이름</th><th>휴대전화</th><th>첨부파일명</th></tr>
+        <tr><td>김민수</td><td>010-1234-5678</td><td>1001.pdf</td></tr>
+      </table>
+      <button class="btn btn-sm btn-default btn-block"><svg class="icon"><use href="#download-outlined"></use></svg>엑셀 양식 내려받기</button>
+    </div>
+  </div>
+  <div class="guide-group">
+    <div class="guide-step"><b>2</b>파일을 첨부할 때</div>
+    <span class="guide-desc">엑셀에 파일명을 적지 않았다면, 올린 파일의 이름에서 아래 정보를 찾아 연결합니다.</span>
+    <div class="guide-row">
+      <strong>휴대전화 번호</strong>
+      <code>급여명세서_01012345678.pdf</code>
+    </div>
+    <div class="guide-row">
+      <strong>이름</strong>
+      <code>급여명세서_김민수.pdf</code>
+      <span>같은 이름이 있으면 직접 골라야 합니다.</span>
+    </div>
+  </div>
+</div>
+
+<!-- 시안 상태 전환 (화면 밖 도구) -->
+<div class="scn">
+  <span class="scn-label">시안 상태</span>
+  <button class="segmented-item scn-item" data-scn="empty">받는 사람 추가 전</button>
+  <span class="scn-fork" aria-hidden="true"></span>
+  <div class="scn-after">
+    <button class="segmented-item scn-item is-selected" data-scn="col">엑셀에 첨부파일명 열 있음</button>
+    <button class="segmented-item scn-item" data-scn="nocol">엑셀에 첨부파일명 열 없음</button>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script src="attach-v2.js?v=1215v2"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>첨부파일 뷰어 — 받는 사람 화면 (시안)</title>
+<link rel="stylesheet" href="../../tokens.css?v=1215a">
+<link rel="stylesheet" href="../../components.css?v=1215a">
+<link rel="stylesheet" href="viewer.css?v=1216e">
+</head>
+<body>
+<script src="../../assets/icons.js?v=1215a"></script>
+
+<div class="fv" id="fv">
+  <!-- 머리 — 어떤 메시지의 파일인지 -->
+  <header class="fv-head">
+    <div class="fv-head-info">
+      <strong class="fv-title">자버문서</strong>
+      <span class="fv-meta" id="headMeta">2026.12.15 오후 2:30 | 파일 7개</span>
+    </div>
+    <button class="btn btn-md btn-default fv-all" id="dlAll">
+      <svg class="icon"><use href="#download-outlined"></use></svg>전체 다운로드
+    </button>
+  </header>
+
+  <div class="fv-body">
+    <!-- 파일 목록 -->
+    <aside class="fv-list">
+      <div class="fv-list-items" id="list"></div>
+    </aside>
+
+    <!-- 뷰어 -->
+    <main class="fv-viewer">
+      <div class="fv-bar">
+        <button class="icon-btn fv-back" id="back" aria-label="목록으로"><svg class="icon icon-lg"><use href="#arrow-left-outlined"></use></svg></button>
+        <div class="fv-bar-name">
+          <strong id="vName"></strong>
+          <span id="vSub"></span>
+        </div>
+        <div class="fv-zoom" id="zoomBox">
+          <button class="icon-btn icon-btn-sm" id="zoomOut" aria-label="축소"><svg class="icon"><use href="#zoom-out-outlined"></use></svg></button>
+          <span id="zoomVal">100%</span>
+          <button class="icon-btn icon-btn-sm" id="zoomIn" aria-label="확대"><svg class="icon"><use href="#zoom-in-outlined"></use></svg></button>
+        </div>
+        <button class="btn btn-md btn-primary fv-dl" id="vDl">
+          <svg class="icon"><use href="#download-outlined"></use></svg><span>다운로드</span>
+        </button>
+      </div>
+
+      <div class="fv-stage">
+        <div class="fv-track" id="track"></div>
+        <button class="fv-nav is-prev" id="prev" aria-label="이전 파일"><svg class="icon icon-lg"><use href="#left-outlined"></use></svg></button>
+        <button class="fv-nav is-next" id="next" aria-label="다음 파일"><svg class="icon icon-lg"><use href="#right-outlined"></use></svg></button>
+        <div class="fv-pager" id="pager">
+          <button class="fv-pager-btn" id="pPrev" aria-label="이전 파일"><svg class="icon"><use href="#left-outlined"></use></svg></button>
+          <span id="pagerText">1 / 7</span>
+          <button class="fv-pager-btn" id="pNext" aria-label="다음 파일"><svg class="icon"><use href="#right-outlined"></use></svg></button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 왼쪽 아래 고정 — 자버로 보낸 파일이라는 표시 -->
+  <div class="fv-brand" aria-label="jober"><svg class="fv-brand-logo"><use href="#jober-wordmark"></use></svg></div>
+</div>
+
+<!-- 시안 상태 -->
+<div class="scn">
+  <span class="scn-label">시안 상태</span>
+  <div class="segmented">
+    <button class="segmented-item scn-item" data-count="one">파일 1개</button>
+    <button class="segmented-item scn-item is-selected" data-count="many">파일 여러 개</button>
+  </div>
+  <div class="segmented">
+    <button class="segmented-item scn-item is-selected" data-device="pc">PC</button>
+    <button class="segmented-item scn-item" data-device="mobile">모바일</button>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script src="viewer.js?v=1216g"></script>
+</body>
+</html>

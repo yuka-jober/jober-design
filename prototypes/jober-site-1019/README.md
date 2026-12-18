@@ -16,6 +16,7 @@
 | `stories/` | 활용 사례 |
 | `about/` | 회사 소개 |
 | `pricing/` | 요금제 (전자계약·마케팅·HR 탭, `#contract` · `#marketing` · `#hr`) |
+| `forms/` | 서식 모음 (jober.io/tour/documentForm 개편안). 설문폼 33개, 계약문서 47개 썸네일은 `assets/forms/`, 미리보기 창은 자리만 잡아 둠 |
 | `guides/` | 서비스 소개서 목록 (전자계약, 단체 카톡, 기능 소개서). 각 소개서는 `guides/contract/`, `guides/kakao/`, `guides/features/`, PDF는 `guides/pdf/` |
 
 ## 알림톡 AI 에이전트 랜딩 (services/alimtalk-ai, 2026-11-11 초안)
@@ -70,6 +71,7 @@
 - `attendance.css` — 근태 관리 상세 (출퇴근 기록·폴더·엑셀 화면 목업 포함)
 - `contract.css` · `alim-anim.css` · `hr-anim.css` — 서비스 카드·히어로의 화면 애니메이션
 - `guides.css` — 서비스 소개서 목록과 슬라이드
+- `forms.css` — 서식 모음
 - `jober-icons.js` — 아이콘 스프라이트(jober-design 아이콘 중 쓰는 것만)
 - `assets/` — 이미지·로고·폰트
 

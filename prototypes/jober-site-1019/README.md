@@ -17,6 +17,8 @@
 | `about/` | 회사 소개 |
 | `pricing/` | 요금제 (전자계약·마케팅·HR 탭, `#contract` · `#marketing` · `#hr`) |
 | `forms/` | 서식 모음 (jober.io/tour/documentForm 개편안). 설문폼 33개, 계약문서 47개 썸네일은 `assets/forms/`, 미리보기 창은 자리만 잡아 둠 |
+| `forms-v2/` | 서식 모음 v2 (개선 시안 반영). 서식 미리보기와 서식 세팅 요청 흐름 포함. 로그인, 저장, 요청 접수는 화면 확인용이라 실제로 전송하지 않음. 럭키 피트니스 긴 문서의 아랫부분은 예시로 그린 내용이라 원본 이미지로 교체 필요 |
+| `forms-v2/states.html` | 서식 세팅 요청 모달과 알림의 상태 12가지 모음 |
 | `guides/` | 서비스 소개서 목록 (전자계약, 단체 카톡, 기능 소개서). 각 소개서는 `guides/contract/`, `guides/kakao/`, `guides/features/`, PDF는 `guides/pdf/` |
 
 ## 알림톡 AI 에이전트 랜딩 (services/alimtalk-ai, 2026-11-11 초안)
@@ -72,6 +74,7 @@
 - `contract.css` · `alim-anim.css` · `hr-anim.css` — 서비스 카드·히어로의 화면 애니메이션
 - `guides.css` — 서비스 소개서 목록과 슬라이드
 - `forms.css` — 서식 모음
+- `forms-v2.css` — 서식 모음 v2 (`forms.css` 다음에 로드)
 - `jober-icons.js` — 아이콘 스프라이트(jober-design 아이콘 중 쓰는 것만)
 - `assets/` — 이미지·로고·폰트
 

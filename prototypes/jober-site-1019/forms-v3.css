@@ -1,0 +1,9 @@
+/* 서식 모음 v3: v2에 서식 저장 모달을 더한 것. forms-v2.css 다음에 로드 */
+.login .ds{text-wrap:balance;word-break:keep-all}
+.login .ds b,.sv p b{font-weight:600;color:var(--ink)}
+.sv .nm{display:flex;align-items:center;gap:16px;margin-top:20px;padding:12px 20px 12px 12px;border-radius:16px;background:var(--soft);font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.sv .th{flex:none;width:72px;height:92px;overflow:hidden;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(31,42,53,.1)}
+.sv .th img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.sv p{margin:16px 0 24px;text-align:center;font-size:15px;line-height:1.6;color:var(--sub);word-break:keep-all;text-wrap:balance}
+.sv .pill.gray:disabled{color:#8A909C;cursor:default}
+.nb{white-space:nowrap}

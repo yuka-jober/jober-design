@@ -13,12 +13,12 @@ const TYPE = {
 };
 
 const ALL = [
-  { name: '급여명세서_2026-12_김민수.pdf', type: 'pdf',   size: '182 KB', pages: 2 },
+  { name: 'Jober_Kakao_Proposal.pdf',       type: 'pdf',   size: '432 KB', pages: 5 },
   { name: '12월_근무시간.xlsx',            type: 'excel', size: '48 KB' },
   { name: '2026_연말정산_안내.docx',       type: 'word',  size: '96 KB' },
   { name: '송년회_안내.png',               type: 'image', size: '1.2 MB' },
   { name: '제출서류_체크리스트.txt',        type: 'text',  size: '2 KB' },
-  { name: '2027_복지제도_소개.pptx',       type: 'ppt',   size: '3.4 MB', pages: 3 },
+  { name: '자버_세일즈AI_서비스_소개서.pptx', type: 'ppt',   size: '5.7 MB', pages: 5 },
   { name: '근로계약서_김민수.hwp',          type: 'hwp',   size: '64 KB' },
 ];
 
@@ -28,38 +28,12 @@ let zoom = 1;
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
 /* ---------- 파일 종류별 미리보기 ---------- */
-const won = (n) => n.toLocaleString('ko-KR');
-function pdfPages() {
-  const pay = [['기본급', 3200000], ['식대', 200000], ['연장근로수당', 186000]];
-  const ded = [['국민연금', 144000], ['건강보험', 113440], ['고용보험', 28800], ['소득세', 98760]];
-  const sum = (a) => a.reduce((t, [, v]) => t + v, 0);
-  const rows = (a) => a.map(([k, v]) => `<tr><th>${k}</th><td class="num">${won(v)}</td></tr>`).join('');
-  return `
-    <div class="page">
-      <h1>2026년 12월 급여명세서</h1>
-      <table class="ptable">
-        <tr><th>성명</th><td>김민수</td></tr>
-        <tr><th>소속</th><td>운영팀</td></tr>
-        <tr><th>지급일</th><td>2026.12.25</td></tr>
-      </table>
-      <h2>지급 내역</h2>
-      <table class="ptable">${rows(pay)}<tr class="total"><th>지급 합계</th><td class="num">${won(sum(pay))}</td></tr></table>
-      <h2>공제 내역</h2>
-      <table class="ptable">${rows(ded)}<tr class="total"><th>공제 합계</th><td class="num">${won(sum(ded))}</td></tr></table>
-      <table class="ptable"><tr class="total"><th>실수령액</th><td class="num">${won(sum(pay) - sum(ded))}</td></tr></table>
-    </div>
-    <div class="page-no">1 / 2</div>
-    <div class="page">
-      <h1>계산 방법</h1>
-      <h2>연장근로수당</h2>
-      <p>통상시급 × 1.5 × 연장근로시간으로 계산했습니다. 12월 연장근로는 8시간입니다.</p>
-      <h2>4대 보험</h2>
-      <p>국민연금 4.5%, 건강보험 3.545%, 고용보험 0.9%를 기본급과 수당 합계에서 공제했습니다.</p>
-      <h2>문의</h2>
-      <p>급여 내역에 대한 문의는 운영팀 급여 담당자에게 연락해 주세요.</p>
-    </div>
-    <div class="page-no">2 / 2</div>`;
-}
+// PDF · PPT 는 실제 문서를 쪽마다 그림으로 바꾼 것 (samples/)
+const shots = (dir, w, h, n) => Array.from({ length: n }, (_, i) => `
+    <img class="shot ${w > h ? 'is-wide' : ''}" src="samples/${dir}/${i + 1}.jpg" width="${w}" height="${h}" loading="${i ? 'lazy' : 'eager'}" alt="${i + 1}쪽">
+    <div class="page-no">${i + 1} / ${n}</div>`).join('');
+const pdfView = () => shots('proposal', 2340, 3311, 5);
+const pptView = () => shots('deck', 2340, 1316, 5);
 
 const SHEETS = {
   '12월 근무시간': {
@@ -129,26 +103,6 @@ function textView() {
 제출: 운영팀 메일 · 2027.01.31 까지</div>`;
 }
 
-function pptView() {
-  return `
-    <div class="slide is-cover"><h3>2027 복지제도 소개</h3><p>운영팀 · 2026.12</p></div>
-    <div class="page-no">1 / 3</div>
-    <div class="slide">
-      <h3>새로 생기는 제도</h3>
-      <div class="slide-cols">
-        <div class="slide-card"><strong>자기계발비</strong><span>연 120만 원 도서·강의</span></div>
-        <div class="slide-card"><strong>리프레시 휴가</strong><span>3년 근속 시 5일</span></div>
-        <div class="slide-card"><strong>건강검진</strong><span>가족 1인 포함</span></div>
-      </div>
-    </div>
-    <div class="page-no">2 / 3</div>
-    <div class="slide">
-      <h3>신청 방법</h3>
-      <ul><li>사내 메신저 복지 채널에서 신청서 작성</li><li>영수증은 사용 후 30일 안에 제출</li><li>1월 급여부터 적용</li></ul>
-    </div>
-    <div class="page-no">3 / 3</div>`;
-}
-
 function hwpView() {
   return `
     <div class="page is-hwp">
@@ -166,7 +120,7 @@ function hwpView() {
     </div>`;
 }
 
-const VIEW = { pdf: pdfPages, excel: excelView, word: wordView, image: imageView, text: textView, ppt: pptView, hwp: hwpView };
+const VIEW = { pdf: pdfView, excel: excelView, word: wordView, image: imageView, text: textView, ppt: pptView, hwp: hwpView };
 const ZOOMABLE = new Set(['pdf', 'word', 'image', 'ppt', 'hwp', 'text']);
 
 /* ---------- 그리기 ---------- */
@@ -181,7 +135,7 @@ function renderList() {
 }
 function renderSlides() {
   $('#track').innerHTML = files.map((f) =>
-    `<section class="fv-slide"><div class="fv-zoomable">${VIEW[f.type]()}</div></section>`).join('');
+    `<section class="fv-slide is-${f.type}"><div class="fv-zoomable">${VIEW[f.type]()}</div></section>`).join('');
   $('#track').scrollLeft = 0;
 }
 function syncBar() {
@@ -194,6 +148,8 @@ function syncBar() {
   $('#zoomBox').classList.toggle('is-off', !ZOOMABLE.has(f.type));
   document.querySelectorAll('.fv-item').forEach((el, i) => el.classList.toggle('is-selected', i === cur));
   setZoom(1);
+  resetPinch();
+  syncPage();
 }
 function setZoom(z) {
   zoom = z;
@@ -233,21 +189,29 @@ document.addEventListener('keydown', (e) => {
 });
 
 // 목록 — PC는 옆 뷰어가 바뀌고, 모바일은 뷰어가 열린다
+let listTop = 0;   // 뒤로 왔을 때 보던 자리로
 $('#list').addEventListener('click', (e) => {
   const dl = e.target.closest('[data-dl]');
   if (dl) { e.stopPropagation(); download(files[+dl.dataset.dl].name); return; }
   const item = e.target.closest('[data-i]');
   if (!item) return;
+  listTop = $('.fv-list').scrollTop;
   $('#fv').classList.add('is-viewing');
+  $('#fv').classList.remove('is-full');
+  fitPages();
   requestAnimationFrame(() => go(+item.dataset.i, false));
   cur = +item.dataset.i; syncBar();
 });
-$('#back').addEventListener('click', () => $('#fv').classList.remove('is-viewing'));
+$('#back').addEventListener('click', () => {
+  $('#fv').classList.remove('is-viewing');
+  $('.fv-list').scrollTop = listTop;
+});
 
 // 엑셀 시트 바꾸기
 $('#track').addEventListener('click', (e) => {
   const tab = e.target.closest('[data-sheet]');
   if (!tab) return;
+  resetPinch();
   const wrap = tab.closest('.xls-wrap');
   wrap.querySelector('.xls-scroll').innerHTML = sheetTable(tab.dataset.sheet);
   wrap.querySelectorAll('.xls-tab').forEach((b) => b.classList.toggle('is-selected', b === tab));
@@ -256,6 +220,109 @@ $('#track').addEventListener('click', (e) => {
 // 확대·축소
 $('#zoomIn').addEventListener('click', () => setZoom(ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoom) + 1)]));
 $('#zoomOut').addEventListener('click', () => setZoom(ZOOMS[Math.max(0, ZOOMS.indexOf(zoom) - 1)]));
+
+/* ---------- 모바일: 쪽 번호 · 막대 숨기기 · 문서만 확대 ---------- */
+const isMobile = () => $('#fv').classList.contains('is-mobile');
+
+// 워드·한글은 PC와 같은 720px 쪽을 폰 폭에 맞춰 통째로 줄인다 — 실제 문서처럼 글씨도 같이 작아진다
+const fitPages = () => $('#fv').style.setProperty('--fit', $('#track').clientWidth / 720);
+
+// 왼쪽 위 쪽 번호 — 여러 쪽인 파일만. 열거나 스크롤할 때 보이고, 멈추면 잠시 뒤 사라진다
+let badgeTimer;
+function syncPage() {
+  const slide = $('#track').children[cur];
+  const pages = [...slide.querySelectorAll('.shot')];
+  const badge = $('#pageBadge');
+  badge.hidden = pages.length < 2;
+  if (badge.hidden) return;
+  badge.classList.add('is-on');
+  clearTimeout(badgeTimer);
+  badgeTimer = setTimeout(() => badge.classList.remove('is-on'), 1500);
+  const box = slide.getBoundingClientRect();
+  const atEnd = slide.scrollTop > 0 && slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 2;
+  const passed = pages.filter((p) => p.getBoundingClientRect().top <= box.top + box.height / 4).length;
+  badge.textContent = `${atEnd ? pages.length : Math.max(1, passed)}/${pages.length}`;
+}
+$('#track').addEventListener('scroll', syncPage, true);
+
+// 확대 — (x, y) 아래에 있던 자리가 그대로 손가락 밑에 남게 스크롤을 맞춘다
+const PINCH_MAX = 4;
+let pinch = 1;
+function zoomTarget() {
+  const slide = $('#track').children[cur];
+  const xls = slide.querySelector('.xls');   // 엑셀은 표만 커지고 옆으로는 표 안에서 움직인다
+  return { slide, xls, el: xls || slide.firstElementChild, sx: xls ? xls.parentElement : slide };
+}
+function spotAt(x, y) {
+  const r = zoomTarget().el.getBoundingClientRect();
+  return { fx: (x - r.left) / r.width, fy: (y - r.top) / r.height };
+}
+function pinchTo(z, spot, x, y) {
+  const { slide, xls, el, sx } = zoomTarget();
+  pinch = Math.max(1, Math.min(PINCH_MAX, z));
+  $('#fv').classList.toggle('is-zoomed', pinch > 1);
+  if (xls) el.style.zoom = pinch;
+  else {
+    el.style.transform = pinch > 1 ? `scale(${pinch})` : '';
+    el.style.marginBottom = `${el.offsetHeight * (pinch - 1)}px`;
+  }
+  const r = el.getBoundingClientRect();
+  sx.scrollLeft += r.left + spot.fx * r.width - x;
+  slide.scrollTop += r.top + spot.fy * r.height - y;
+}
+function resetPinch() {
+  cancelAnimationFrame(zoomRaf);
+  pinch = 1;
+  $('#fv').classList.remove('is-zoomed');
+  document.querySelectorAll('.fv-zoomable, .xls').forEach((el) => el.removeAttribute('style'));
+}
+let zoomRaf;
+function animatePinch(to, x, y) {
+  cancelAnimationFrame(zoomRaf);
+  const from = pinch, spot = spotAt(x, y), t0 = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, Math.max(0, now - t0) / 200);
+    pinchTo(from + (to - from) * (1 - (1 - t) ** 3), spot, x, y);
+    if (t < 1) zoomRaf = requestAnimationFrame(step);
+  };
+  zoomRaf = requestAnimationFrame(step);
+}
+
+// 두 손가락 확대
+let grip = null;
+const twoFingers = ([a, b]) => ({
+  x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2,
+  d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+});
+$('#track').addEventListener('touchstart', (e) => {
+  if (!isMobile() || e.touches.length !== 2) return;
+  e.preventDefault();
+  cancelAnimationFrame(zoomRaf);
+  const f = twoFingers(e.touches);
+  grip = { d: f.d, z: pinch, spot: spotAt(f.x, f.y) };
+}, { passive: false });
+$('#track').addEventListener('touchmove', (e) => {
+  if (!grip || e.touches.length !== 2) return;
+  if (e.cancelable) e.preventDefault();
+  const f = twoFingers(e.touches);
+  pinchTo(grip.z * f.d / grip.d, grip.spot, f.x, f.y);
+}, { passive: false });
+['touchend', 'touchcancel'].forEach((n) => $('#track').addEventListener(n, (e) => { if (e.touches.length < 2) grip = null; }));
+// 사파리는 touch-action 과 별개로 화면 전체를 키우려 해서 막는다
+$('.fv-stage').addEventListener('gesturestart', (e) => { if (isMobile()) e.preventDefault(); });
+
+// 한 번 누르면 막대가 사라지고, 두 번 누르면 그 자리를 확대
+let tap;
+$('#track').addEventListener('click', (e) => {
+  if (!isMobile() || e.target.closest('button')) return;
+  if (tap) {
+    clearTimeout(tap); tap = null;
+    animatePinch(pinch > 1 ? 1 : 2, e.clientX, e.clientY);
+    return;
+  }
+  tap = setTimeout(() => { tap = null; $('#fv').classList.toggle('is-full'); }, 250);
+});
+$('#track').addEventListener('mousedown', (e) => { if (isMobile() && e.detail > 1) e.preventDefault(); });   // 두 번 눌러도 글자가 선택되지 않게
 
 // 다운로드 (시안이라 알림만)
 function toast(msg) {
@@ -274,22 +341,28 @@ function setCount(v) {
   files = v === 'one' ? ALL.slice(0, 1) : ALL;
   cur = 0;
   $('#fv').classList.toggle('is-one', v === 'one');
-  $('#fv').classList.remove('is-viewing');
+  $('#fv').classList.remove('is-viewing', 'is-full');
   $('#headMeta').textContent = `2026.12.15 오후 2:30 | 파일 ${files.length}개`;
   document.querySelectorAll('[data-count]').forEach((b) => b.classList.toggle('is-selected', b.dataset.count === v));
-  renderList(); renderSlides(); syncBar();
+  renderList(); renderSlides(); syncBar(); fitPages();
 }
 function setDevice(v) {
   const mobile = v === 'mobile' || innerWidth < 768;
   $('#fv').classList.toggle('is-mobile', mobile);
   document.body.classList.toggle('is-mobile-frame', v === 'mobile');
-  $('#fv').classList.remove('is-viewing');
+  $('#fv').classList.remove('is-viewing', 'is-full');
+  setZoom(1);
+  resetPinch();
   document.querySelectorAll('[data-device]').forEach((b) => b.classList.toggle('is-selected', b.dataset.device === v));
+  fitPages();
   requestAnimationFrame(() => go(cur, false));
 }
 document.querySelectorAll('[data-count]').forEach((b) => b.addEventListener('click', () => setCount(b.dataset.count)));
 document.querySelectorAll('[data-device]').forEach((b) => b.addEventListener('click', () => setDevice(b.dataset.device)));
-addEventListener('resize', () => $('#fv').classList.toggle('is-mobile', $('[data-device].is-selected').dataset.device === 'mobile' || innerWidth < 768));
+addEventListener('resize', () => {
+  $('#fv').classList.toggle('is-mobile', $('[data-device].is-selected').dataset.device === 'mobile' || innerWidth < 768);
+  fitPages();
+});
 
 setCount('many');
 setDevice('pc');

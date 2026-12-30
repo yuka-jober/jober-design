@@ -6,7 +6,7 @@
 <title>첨부파일 뷰어 — 받는 사람 화면 (시안)</title>
 <link rel="stylesheet" href="../../tokens.css?v=1215a">
 <link rel="stylesheet" href="../../components.css?v=1215a">
-<link rel="stylesheet" href="viewer.css?v=1216e">
+<link rel="stylesheet" href="viewer.css?v=1230k">
 </head>
 <body>
 <script src="../../assets/icons.js?v=1215a"></script>
@@ -49,11 +49,12 @@
 
       <div class="fv-stage">
         <div class="fv-track" id="track"></div>
+        <span class="fv-page-badge" id="pageBadge" hidden></span>
         <button class="fv-nav is-prev" id="prev" aria-label="이전 파일"><svg class="icon icon-lg"><use href="#left-outlined"></use></svg></button>
         <button class="fv-nav is-next" id="next" aria-label="다음 파일"><svg class="icon icon-lg"><use href="#right-outlined"></use></svg></button>
         <div class="fv-pager" id="pager">
           <button class="fv-pager-btn" id="pPrev" aria-label="이전 파일"><svg class="icon"><use href="#left-outlined"></use></svg></button>
-          <span id="pagerText">1 / 7</span>
+          <span><span class="fv-pager-label">파일 </span><span id="pagerText">1 / 7</span></span>
           <button class="fv-pager-btn" id="pNext" aria-label="다음 파일"><svg class="icon"><use href="#right-outlined"></use></svg></button>
         </div>
       </div>
@@ -79,6 +80,6 @@
 
 <div class="toast-container" id="toasts"></div>
 
-<script src="viewer.js?v=1216g"></script>
+<script src="viewer.js?v=1230k"></script>
 </body>
 </html>

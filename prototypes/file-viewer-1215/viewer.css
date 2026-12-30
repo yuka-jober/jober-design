@@ -103,7 +103,8 @@ button { font-family: inherit; }
   border-radius: var(--r-full); background: var(--color-surface-inverse); color: var(--color-text-inverse);
   font-size: var(--fs-12); font-weight: var(--fw-medium);
 }
-.fv-pager span { padding: 0 4px; }
+.fv-pager > span { padding: 0 4px; }
+.fv-pager-label, .fv-page-badge { display: none; }
 .fv-pager-btn {
   width: 24px; height: 24px; border: 0; border-radius: var(--r-full); display: none;
   align-items: center; justify-content: center; background: transparent; color: inherit; cursor: pointer;
@@ -126,7 +127,6 @@ button { font-family: inherit; }
 .ptable th, .ptable td { padding: 8px 12px; border: 1px solid var(--color-border); text-align: left; }
 .ptable th { background: var(--color-surface-sub); font-weight: var(--fw-medium); color: var(--color-text-sub); width: 30%; }
 .ptable td.num { text-align: right; font-variant-numeric: tabular-nums; }
-.ptable tr.total td, .ptable tr.total th { font-weight: var(--fw-bold); color: var(--color-text); background: var(--color-primary-bg); }
 
 .page.is-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; padding: 32px 40px; }
 
@@ -164,21 +164,9 @@ button { font-family: inherit; }
 .img-title { font-size: var(--fs-38); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: var(--ls-tighter); }
 .img-sub { font-size: var(--fs-16); color: var(--color-text-sub); }
 
-/* ---------- 미리보기: PPT ---------- */
-.slide {
-  width: 800px; max-width: 100%; aspect-ratio: 16 / 9; padding: 48px 56px;
-  background: var(--color-surface); box-shadow: var(--shadow-1);
-  display: flex; flex-direction: column; gap: 16px;
-}
-.slide.is-cover { justify-content: center; background: var(--color-primary); color: var(--color-on-primary); }
-.slide.is-cover h3 { font-size: var(--fs-38); }
-.slide h3 { margin: 0; font-size: var(--fs-24); letter-spacing: var(--ls-tight); }
-.slide p { margin: 0; font-size: var(--fs-16); opacity: .8; }
-.slide-cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.slide-card { border-radius: var(--r-lg); background: var(--color-accent-orange-bg); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
-.slide-card strong { font-size: var(--fs-16); }
-.slide-card span { font-size: var(--fs-14); color: var(--color-text-sub); }
-.slide ul { margin: 0; padding-left: 20px; font-size: var(--fs-16); line-height: 2; color: var(--color-text-sub); }
+/* ---------- 미리보기: 실제 문서 쪽 (PDF · PPT) ---------- */
+.shot { display: block; width: 720px; max-width: 100%; height: auto; background: var(--color-surface); box-shadow: var(--shadow-1); }
+.shot.is-wide { width: 800px; }
 
 /* ==========================================================
    모바일 — 목록이 첫 화면, 파일을 누르면 뷰어가 전체 화면으로
@@ -193,30 +181,75 @@ button { font-family: inherit; }
 .fv.is-mobile.is-viewing .fv-head { display: none; }
 .fv.is-mobile.is-viewing .fv-viewer { display: flex; }
 .fv.is-mobile .fv-back { display: inline-flex; }
-.fv.is-mobile .fv-bar { padding: 0 8px; gap: 4px; }
+.fv.is-mobile .fv-bar { height: 64px; padding: 0 16px 0 4px; gap: 4px; }   /* 글씨·아이콘은 아이폰 기본 뷰어 크기에 맞춘다 */
+.fv.is-mobile.is-one .fv-bar { padding-left: 16px; }
+.fv.is-mobile .fv-back { width: var(--control-h-xl); height: var(--control-h-xl); }
+.fv.is-mobile .fv-back .icon { width: var(--icon-xl); height: var(--icon-xl); }
 .fv.is-mobile .fv-bar-name { flex-direction: column; gap: 0; }
-.fv.is-mobile .fv-bar-name strong { font-size: var(--fs-14); max-width: 100%; }
+.fv.is-mobile .fv-bar-name strong { font-size: var(--fs-16); max-width: 100%; }
 .fv.is-mobile .fv-zoom { display: none; }        /* 모바일은 두 손가락으로 확대 */
 .fv.is-mobile .fv-dl span { display: none; }
-.fv.is-mobile .fv-dl { width: var(--control-h); padding: 0; }
-.fv.is-mobile .fv-slide { padding: 16px 12px 80px; gap: 12px; }
+.fv.is-mobile .fv-dl { width: var(--control-h-lg); height: var(--control-h-lg); padding: 0; }
+.fv.is-mobile .fv-dl .icon { width: var(--icon-xl); height: var(--icon-xl); }
+.fv.is-mobile .fv-all { height: var(--control-h-xl); font-size: var(--fs-16); }
+.fv.is-mobile .fv-item .icon-btn { width: var(--control-h-lg); height: var(--control-h-lg); }
+.fv.is-mobile .fv-item .icon-btn .icon { width: var(--icon-lg); height: var(--icon-lg); }
 .fv.is-mobile .fv-nav { display: none; }
 .fv.is-mobile .fv-pager-btn { display: inline-flex; }
-.fv.is-mobile .page { padding: 32px 20px; font-size: var(--fs-12); }
-.fv.is-mobile .page h1 { font-size: var(--fs-20); }
-.fv.is-mobile .page-no { margin-top: -8px; }
-.fv.is-mobile .ptable { font-size: var(--fs-12); }
-.fv.is-mobile .ptable th, .fv.is-mobile .ptable td { padding: 4px 8px; }
+.fv.is-mobile .fv-pager-label { display: inline; }   /* 왼쪽 위 쪽 번호와 헷갈리지 않게 */
+
+/* 목록 화면 — 로고는 아래에 고정, 목록만 그 밑으로 스크롤된다 (끝 파일이 로고에 안 가리게 아래를 비운다) */
+.fv.is-mobile .fv-brand { left: 16px; }
+.fv.is-mobile .fv-list { padding-bottom: 72px; overscroll-behavior: contain; }
+
+/* 문서가 화면 전체를 쓰고 막대는 그 위에 얹는다. 한 번 누르면(.is-full) 문서만 남는다 */
+.fv.is-mobile { height: 100dvh; -webkit-text-size-adjust: 100%; }
+.fv.is-mobile .fv-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 4; }
+.fv.is-mobile .fv-stage { container-type: inline-size; background: var(--color-page); touch-action: pan-x pan-y; }   /* 브라우저 확대 대신 문서만 확대 */
+.fv.is-mobile .fv-slide { padding: 64px 0 56px; gap: 0; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+.fv.is-mobile .fv-zoomable { gap: 4px; transform-origin: 0 0; }
+.fv.is-mobile .fv-slide.is-image { justify-content: safe center; }
+.fv.is-mobile.is-zoomed .fv-track { overflow-x: hidden; }   /* 확대 중에는 옆으로 밀어도 파일이 안 넘어간다 */
+.fv.is-mobile .fv-page-badge:not([hidden]) {
+  position: absolute; left: 16px; top: 80px; z-index: 3; display: block;
+  height: 32px; padding: 0 12px; line-height: 32px; border-radius: var(--r-lg); pointer-events: none;
+  background: linear-gradient(var(--color-border), var(--color-border)), var(--color-surface-veil); backdrop-filter: blur(8px);   /* 아이폰처럼 테두리 없는 반투명 회색 */
+  font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--color-text-sub); font-variant-numeric: tabular-nums;
+}
+.fv.is-mobile .fv-bar, .fv.is-mobile .fv-page-badge, .fv.is-mobile .fv-pager, .fv.is-mobile .fv-brand {
+  transition: opacity var(--motion-standard) var(--ease-standard), visibility var(--motion-standard);
+}
+.fv.is-mobile .fv-page-badge:not(.is-on),   /* 쪽 번호는 스크롤할 때만 */
+.fv.is-mobile.is-full .fv-bar, .fv.is-mobile.is-full .fv-page-badge,
+.fv.is-mobile.is-full .fv-pager, .fv.is-mobile.is-full .fv-brand { opacity: 0; visibility: hidden; }
+
+/* 아래 막대 — 왼쪽 로고, 가운데 파일 넘기기. 문서 위에 떠 있지 않게 한 줄로 모은다 */
+.fv.is-mobile .fv-pager {
+  left: 0; right: 0; bottom: 0; transform: none; height: 56px; padding: 0; justify-content: center; border-radius: 0;
+  background: var(--color-surface); border-top: 1px solid var(--color-border-split);
+  color: var(--color-text); font-size: var(--fs-16); font-variant-numeric: tabular-nums;
+}
+.fv.is-mobile .fv-pager-btn { width: var(--control-h-xl); height: var(--control-h-xl); }
+.fv.is-mobile .fv-pager-btn .icon { width: var(--icon-xl); height: var(--icon-xl); }
+.fv.is-mobile .fv-pager-btn:disabled { color: var(--color-disabled); }
+.fv.is-mobile.is-viewing .fv-brand, .fv.is-mobile.is-one .fv-brand {
+  bottom: 0; height: 56px; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none;
+}
+/* 파일 1개는 넘기기가 없어 막대에 로고만 */
+.fv.is-mobile.is-one .fv-brand { left: 0; right: 0; justify-content: center; background: var(--color-surface); border-top: 1px solid var(--color-border-split); }
+
+/* 쪽 — 양끝까지 붙이고 그림자를 뺀다 */
+.fv.is-mobile .page-no { display: none; }
+.fv.is-mobile .page, .fv.is-mobile .shot, .fv.is-mobile .img, .fv.is-mobile .xls-wrap { width: 100%; box-shadow: none; border-radius: 0; }
+.fv.is-mobile .page { width: 720px; max-width: none; min-height: 1018px; zoom: var(--fit); }   /* A4 한 쪽을 폰 폭에 맞춰 통째로 줄인다 */
+.fv.is-mobile .page.is-text { width: 100%; min-height: 141cqw; zoom: 1; padding: 32px 16px; }   /* 텍스트 파일은 쪽 모양이 없어 글씨 크기를 유지 */
+.fv.is-mobile .xls { font-size: var(--fs-14); }
+.fv.is-mobile .xls th, .fv.is-mobile .xls td { height: 36px; }
+.fv.is-mobile .xls tbody th { width: 32px; }
+.fv.is-mobile .xls td { min-width: 64px; }
+.fv.is-mobile .xls-tab { height: var(--control-h); font-size: var(--fs-14); }
 .fv.is-mobile .img { padding: 24px; }
 .fv.is-mobile .img-title { font-size: var(--fs-30); }
-.fv.is-mobile .slide { padding: 16px 20px; gap: 8px; }
-.fv.is-mobile .slide h3 { font-size: var(--fs-16); }
-.fv.is-mobile .slide.is-cover h3 { font-size: var(--fs-20); }
-.fv.is-mobile .slide p, .fv.is-mobile .slide ul { font-size: var(--fs-11); line-height: var(--lh-base); }
-.fv.is-mobile .slide-cols { gap: 8px; }
-.fv.is-mobile .slide-card { padding: 8px; }
-.fv.is-mobile .slide-card strong { font-size: var(--fs-12); }
-.fv.is-mobile .slide-card span { font-size: var(--fs-11); }
 
 /* 넓은 화면에서 모바일을 볼 때만 폰 크기 틀 */
 @media (min-width: 768px) {
@@ -238,3 +271,11 @@ button { font-family: inherit; }
 .scn-label { font-size: var(--fs-12); color: var(--color-text-inverse-secondary); }
 .scn .segmented-item { height: var(--control-h-sm); padding: 0 var(--control-px); font-size: var(--fs-12); }
 .scn-item { border-radius: var(--r-full); background: var(--color-surface); }
+/* 폰에서는 문서를 가리지 않게 — 목록에서만 작게 보이고, PC/모바일 전환은 뺀다 */
+@media (max-width: 767px) {
+  .fv.is-mobile { position: fixed; top: 0; left: 0; right: 0; }   /* 페이지가 밀려도 막대와 로고는 제자리 */
+  .scn { right: 16px; padding: 4px; }
+  .scn-label, .scn .segmented:has([data-device]) { display: none; }
+  .fv.is-one ~ .scn { bottom: 72px; }
+  .fv.is-viewing:not(.is-one) ~ .scn, .fv.is-full ~ .scn { display: none; }
+}
